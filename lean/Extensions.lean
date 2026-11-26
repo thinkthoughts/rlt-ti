@@ -6,7 +6,7 @@ namespace RLT.TI
 -- avoids any assumptions on its sign. This is the exact scaled error identity.
 theorem interference_error_scaled (h b u v e1 e2 : ℝ) (hne : v-u ≠ 0) :
     (((h+b*v+e2)-(h+b*u+e1))/(v-u)-b)*(v-u) = e2-e1 := by
-  field_simp [hne] <;> ring
+  field_simp [hne] ; ring
 
 -- TI-08: pairwise phase errors from two timing offsets at a common angular rate.
 theorem relative_phase_error (w t a b d1 d2 : ℝ) :
