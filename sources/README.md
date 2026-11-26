@@ -1,0 +1,1 @@
+Place the original PDF locally in this directory. PDF page numbers include the title page; printed page numbers are one less. Do not redistribute without permission. Run `python3 check.py --source sources/ssrn-6636339.pdf` from the repository root.

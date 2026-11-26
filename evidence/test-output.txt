@@ -1,0 +1,11 @@
+test_empty_window (test_checks.Checks.test_empty_window) ... ok
+test_finite_checks (test_checks.Checks.test_finite_checks) ... ok
+test_mismatched_window (test_checks.Checks.test_mismatched_window) ... ok
+test_nontrivial_squared_plv (test_checks.Checks.test_nontrivial_squared_plv) ... ok
+test_source_rejects_modified_bytes (test_checks.Checks.test_source_rejects_modified_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.019s
+
+OK
+PASS: finite exact checks TI-02,03,04,05,09,12,13,14; no kernel verification

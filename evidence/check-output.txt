@@ -1,0 +1,2 @@
+PASS: source SHA-256 and size
+PASS: finite exact checks TI-02,03,04,05,09,12,13,14; no kernel verification

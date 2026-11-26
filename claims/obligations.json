@@ -1,0 +1,128 @@
+[
+  {
+    "id": "TI-01",
+    "title": "PLV boundedness",
+    "source_section": "6",
+    "finite_check": false,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-02",
+    "title": "Convex aggregation",
+    "source_section": "6",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-03",
+    "title": "Synchronization versus reciprocal coupling",
+    "source_section": "3,6",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-04",
+    "title": "Threshold margin",
+    "source_section": "8",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-05",
+    "title": "Viability correspondence",
+    "source_section": "8",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-06",
+    "title": "Corrective-energy scaling",
+    "source_section": "9",
+    "finite_check": false,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-07",
+    "title": "Twin divergence",
+    "source_section": "10",
+    "finite_check": false,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-08",
+    "title": "Clock precision",
+    "source_section": "14",
+    "finite_check": false,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-09",
+    "title": "Spectral centroid",
+    "source_section": "15",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-10",
+    "title": "Definedness",
+    "source_section": "6,15",
+    "finite_check": false,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-11",
+    "title": "Network synchronization",
+    "source_section": "15",
+    "finite_check": false,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-12",
+    "title": "Lead time",
+    "source_section": "16\u201317",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-13",
+    "title": "Controlled interference",
+    "source_section": "Independent extension",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  },
+  {
+    "id": "TI-14",
+    "title": "Error sensitivity",
+    "source_section": "Independent extension",
+    "finite_check": true,
+    "lean": "pending",
+    "rlt": "pending",
+    "physical_correspondence": "not established"
+  }
+]
