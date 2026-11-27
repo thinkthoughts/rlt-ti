@@ -1,8 +1,14 @@
 {
- "description": "Approved Lean statement pins for rlt-ti. Acceptance artifact: scripts/lean_gate.py --check compares every declaration in lean/*.lean against these entries and never writes this file. Changes are made by hand after review of .lake/candidate-statements.json.",
+ "description": "Candidate Lean statement pins for rlt-ti (acceptance artifact under review). scripts/lean_gate.py --check (technical verification) compares every declaration in the registered Lean sources against these entries and never writes this file. scripts/check_release.py (release acceptance) additionally requires review_status \"approved\", review_record naming a separate independent review record, and that record's binding to the exact SHA-256 of this file and the other reviewed artifacts.",
  "generated_with": "Lean 4.34.1 (5045d0056413), Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
- "review_status": "pending independent acceptance review (RLT-TI-001b)",
- "approved_by": "proposed by RLT-TI-001b resolution; independent reviewer to confirm",
+ "review_status": "pending",
+ "proposed_by": "RLT-TI-001b/001c engineering: Claude (AI-assisted), directed by the project owner. Proposer identities may not serve as independent reviewer.",
+ "proposer_identities": [
+  "Claude",
+  "RLT-TI-001b",
+  "RLT-TI-001c"
+ ],
+ "review_record": null,
  "classes": {
   "universal_theorem": "quantified or conditional proposition proved for all admissible inputs",
   "algebraic_identity": "ring/field identity; value lies in the invariant it records",
@@ -10,7 +16,8 @@
   "counterexample": "witness that a stated inference fails in a mathematical model",
   "definedness_hazard": "shows an undefined quantity receiving a value in Lean",
   "definition": "definition; body hash pinned",
-  "certificate_mirror": "Lean statement of an RLT certificate goal or its real-valued reading"
+  "certificate_mirror": "ℕ statement of an RLT certificate goal (structurally compared with the RLT formula)",
+  "certificate_reading": "real-valued reading of a certificate instance (scaling reviewed by hand)"
  },
  "statuses": {
   "current": "in force",
@@ -18,6 +25,141 @@
   "vacuous": "retained baseline record proved equivalent to True"
  },
  "declarations": {
+  "RLT.TI.Acceptance.coupling_estimate_error": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ (H k I₁ I₂ e₁ e₂ ε : ℝ), I₂ - I₁ ≠ 0 → |e₁| ≤ ε → |e₂| ≤ ε → |(H + k * I₂ + e₂ - (H + k * I₁ + e₁)) / (I₂ - I₁) - k| ≤ 2 * ε / |I₂ - I₁|",
+   "type_expr_sha256": "f23ebc842d38e2b8dfa1a59787ae2e7712958d80da958a8928edfcc3b2dc5ed0",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-14"
+   ],
+   "status": "current",
+   "note": "B-05 conditioning: |k̂ - k| ≤ 2ε/|I₂ - I₁|."
+  },
+  "RLT.TI.Acceptance.exp_neg_quarter_turn": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "Complex.exp (↑(-(Real.pi / 2)) * Complex.I) = -Complex.I",
+   "type_expr_sha256": "76f456b59b60a831843ef02487eb549785042c63dc56a9e2e09bfdff1fa6288a",
+   "class": "closed_numeral_fact",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "e^{-iπ/2} = -i; lemma for the examples."
+  },
+  "RLT.TI.Acceptance.harmonic_lock_nat": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ {N : ℕ}, 0 < N → ∀ (p q : ℕ), 0 < p → 0 < q → ∀ (ω₁ ω₂ a b : ℝ), ↑p * ω₁ = ↑q * ω₂ → ∀ (t : Fin N → ℝ), (RLT.TI.Resolution.plv fun k => ↑p * (ω₁ * t k + a) - ↑q * (ω₂ * t k + b)) = 1",
+   "type_expr_sha256": "2ca0688b0d143aa641e4dab3d72eb371c18e589d3660ee2fca5a18043f611efb",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "B-04 (5): positive natural indices; specialization of Resolution.harmonic_lock (retained)."
+  },
+  "RLT.TI.Acceptance.intercept_estimate_error": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ (H k I₁ I₂ e₁ e₂ ε : ℝ), I₂ - I₁ ≠ 0 → |e₁| ≤ ε → |e₂| ≤ ε → |((H + k * I₁ + e₁) * I₂ - (H + k * I₂ + e₂) * I₁) / (I₂ - I₁) - H| ≤ ε * (|I₁| + |I₂|) / |I₂ - I₁|",
+   "type_expr_sha256": "80f1ac37fbc9ef7548ace22567605e4d7be7ca08e425efb86cbb09357f5777ee",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-14"
+   ],
+   "status": "current",
+   "note": "B-05 conditioning: |Ĥ - H| ≤ ε(|I₁| + |I₂|)/|I₂ - I₁|."
+  },
+  "RLT.TI.Acceptance.mismatchPLV": {
+   "file": "lean/Acceptance.lean",
+   "kind": "def",
+   "type": "ℕ → ℝ → ℝ",
+   "type_expr_sha256": "de40fe066c92e46ede3d0ac08e782a7ebcfcd8278df8c14f480a083efa18a9fc",
+   "value_expr_sha256": "f7ff7914bc4ccfb6df34fc5a9dbe5dfdf6ae9c4666de62776e0e6ab884c6a7f1",
+   "class": "definition",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "Sampled 1:1 PLV under per-sample mismatch δ over n samples."
+  },
+  "RLT.TI.Acceptance.mismatchPLV_complete_cycles": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 → Complex.exp (↑δ * Complex.I) ^ n = 1 → RLT.TI.Acceptance.mismatchPLV n δ = 0",
+   "type_expr_sha256": "78c329830c6e20f4f0572bd92e1ddb7dcf4e89e0d3c1a69a3f344f129787ee12",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "B-04 (3): exact cancellation over complete mismatch cycles."
+  },
+  "RLT.TI.Acceptance.mismatchPLV_le_inv_window": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 → RLT.TI.Acceptance.mismatchPLV n δ ≤ 2 / (↑n * ‖Complex.exp (↑δ * Complex.I) - 1‖)",
+   "type_expr_sha256": "9456ea9b137cfd8b9f3c57c91217b83d58213d54e8fe4d1772f15b761aba3dfa",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "B-04 (2): inverse-window-length upper bound."
+  },
+  "RLT.TI.Acceptance.mismatchPLV_not_monotone": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "RLT.TI.Acceptance.mismatchPLV 1 (-(Real.pi / 2)) = 1 ∧ RLT.TI.Acceptance.mismatchPLV 4 (-(Real.pi / 2)) = 0 ∧ RLT.TI.Acceptance.mismatchPLV 5 (-(Real.pi / 2)) = 1 / 5",
+   "type_expr_sha256": "cbec3076771d4b109662af1353c9841936ae5c5a37e5fae8efd2a795f52eebe4",
+   "class": "counterexample",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "B-04 (4): PLV 1, 0, 1/5 at n = 1, 4, 5 for δ = -π/2: not monotone in window length."
+  },
+  "RLT.TI.Acceptance.nonaliased_iff": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 ↔ ∀ (m : ℤ), δ ≠ ↑m * (2 * Real.pi)",
+   "type_expr_sha256": "c2fbcd8c78a4cb3b698529652da73f2ae84b659b99d44ba54312673481d48d08",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "B-04 (1): e^{iδ} ≠ 1 iff δ is not an integer multiple of 2π."
+  },
+  "RLT.TI.Acceptance.paired_example": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "(RLT.TI.Resolution.plv fun k => 1 * (Real.pi / 2 * ↑↑k + 0) - 1 * (Real.pi * ↑↑k + 0)) = 0 ∧ (RLT.TI.Resolution.plv fun k => 2 * (Real.pi / 2 * ↑↑k + 0) - 1 * (Real.pi * ↑↑k + 0)) = 1",
+   "type_expr_sha256": "daab5826631da0d310685d697c470d0814cca39e753e58fb177892d38b60926b",
+   "class": "counterexample",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "Same four samples: 1:1 PLV 0 and 2:1 PLV 1."
+  },
+  "RLT.TI.Acceptance.two_currents_identify": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ (H k H' k' I₁ I₂ : ℝ), I₁ ≠ I₂ → H + k * I₁ = H' + k' * I₁ → H + k * I₂ = H' + k' * I₂ → k = k' ∧ H = H'",
+   "type_expr_sha256": "0452b437459d22f96122b0d27cbb269d1b135fdfaf656f5aaeae0552a581ee37",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13"
+   ],
+   "status": "current",
+   "note": "B-05: coupling and intercept identified from two distinct currents; invariant intercept is a physical assumption."
+  },
   "RLT.TI.Audit.average_bounds": {
    "file": "lean/Audit.lean",
    "kind": "theorem",
@@ -262,7 +404,7 @@
    "kind": "theorem",
    "type": "↑(1 * 1 + 1 * 1 + 0 * 0) / 2 = 1 / 2 * 1 + 1 / 2 * 1 + 0 * 0 ∧ 1 / 2 * 1 + 1 / 2 * 1 + 0 * 0 = 1",
    "type_expr_sha256": "f43f7705d76efb3b29e3b31d5c80390bffe261f027681cf35bfaf1a57e3dad6a",
-   "class": "certificate_mirror",
+   "class": "certificate_reading",
    "obligations": [
     "TI-02"
    ],
@@ -286,7 +428,7 @@
    "kind": "theorem",
    "type": "(1 * 10 + 1 * 30) / (1 + 1) = 20 ∧ 20 ≠ 10 ∧ 20 ≠ 30",
    "type_expr_sha256": "c02079f1cbcf37a963c1cb8e82dc70667d06f50b620ff344edb763257388a2c3",
-   "class": "certificate_mirror",
+   "class": "certificate_reading",
    "obligations": [
     "TI-09"
    ],
@@ -310,7 +452,7 @@
    "kind": "theorem",
    "type": "0 < min 7 5 - 3",
    "type_expr_sha256": "4d4da16e6fc7632a7a14e87d9f6ccff11e7bc724cbfc13c0781d0fd0aa6a1ab9",
-   "class": "certificate_mirror",
+   "class": "certificate_reading",
    "obligations": [
     "TI-12"
    ],
@@ -334,7 +476,7 @@
    "kind": "theorem",
    "type": "∀ (h : ℝ), (h + 2 * 4 - (h + 2 * 1)) / (4 - 1) = 2",
    "type_expr_sha256": "dbf7dfc8fac47117cf333ed129968ad14586c8c817ae9473a7e006bb62f4acc1",
-   "class": "certificate_mirror",
+   "class": "certificate_reading",
    "obligations": [
     "TI-13"
    ],

@@ -1,0 +1,10 @@
+{
+ "description": "Registered inventory of project Lean sources. scripts/lean_gate.py fails unless this list equals both (a) every *.lean file in the working tree outside .lake/ and .git/, and (b) every root module of every lean_lib in lakefile.toml, with matching library names. External dependencies live under .lake/packages and generated files under .lake/build; both are excluded.",
+ "sources": [
+  {"path": "lean/TI.lean", "library": "TI", "module": "TI", "milestone": "RLT-TI-001"},
+  {"path": "lean/Extensions.lean", "library": "TIAudit", "module": "Extensions", "milestone": "RLT-TI-001"},
+  {"path": "lean/Audit.lean", "library": "TIAudit", "module": "Audit", "milestone": "RLT-TI-001a"},
+  {"path": "lean/Resolution.lean", "library": "TIAudit", "module": "Resolution", "milestone": "RLT-TI-001b"},
+  {"path": "lean/Acceptance.lean", "library": "TIAudit", "module": "Acceptance", "milestone": "RLT-TI-001c"}
+ ]
+}

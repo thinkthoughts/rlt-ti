@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RLT-TI-001b: independent RLT certificate gate (fails closed).
+"""RLT-TI-001b/001c: independent RLT certificate gate (fails closed).
 
   python3 scripts/check_rlt_certs.py RLT_CHECKOUT
 
@@ -14,8 +14,14 @@ Passes only if all of the following hold:
      file and the registry.
   5. `rlt check` exits 0 with verdict ACCEPT, and reports the pinned written goal,
      checked goal, axiom-set digest, definitions digest and axioms used.
-  6. The Lean mirror named in the registry is an approved certificate_mirror and
-     its statement is structurally equal to the RLT goal.
+  6. Correspondence (B-03): the Lean mirror and real-valued reading named in the
+     registry are elaborated afresh by Lean in this run. Their freshly elaborated
+     types must hash to the pinned expression hashes and must equal the pins'
+     recorded human-readable types; the mirror must be an ℕ statement
+     (class certificate_mirror, no `Real` in its expression) and the reading a
+     real-valued statement (class certificate_reading, `Real` present). The
+     structural comparison with the RLT goal uses the freshly elaborated mirror
+     type, never the recorded text.
   7. A tampered copy of every certificate is rejected by the kernel (exit 1).
 """
 import hashlib, json, re, subprocess, sys, tempfile
@@ -23,7 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = json.loads((ROOT / "rlt/certificates.json").read_text())
-APPROVED = json.loads((ROOT / "claims/approved-statements.json").read_text())["declarations"]
+PINS = json.loads((ROOT / "claims/statement-pins.json").read_text())["declarations"]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lean_gate  # noqa: E402  (fresh elaboration of the mirror declarations)
 
 
 def fail(msg):
@@ -158,6 +166,11 @@ def main():
         fail("RLT binary missing after build")
 
     entries = REG["certificates"]
+    global FRESH
+    mirror_files = sorted({PINS[n]["file"] for e in entries for n in (e["lean_mirror"], e["lean_real_reading"]) if n in PINS})
+    FRESH = {}
+    for f in mirror_files:
+        FRESH.update(lean_gate.enumerate_file(f))
     reg_certs = {e["certificate"] for e in entries}
     reg_goals = {e["goal_file"] for e in entries}
     on_disk_c = {str(p.relative_to(ROOT)) for p in (ROOT / "rlt/certificates").glob("*")}
@@ -207,18 +220,31 @@ def main():
         if not e["definitions_sha256"] and "\ndefinitions " in text:
             fail(f"{e['proof_id']}: unexpected definitions in use")
 
-        for name in (e["lean_mirror"], e["lean_real_reading"]):
-            p = APPROVED.get(name)
-            if not p or p.get("class") != "certificate_mirror" or p.get("status") != "current":
-                fail(f"{e['proof_id']}: {name} is absent or not an approved current certificate_mirror")
+        for name, cls in ((e["lean_mirror"], "certificate_mirror"), (e["lean_real_reading"], "certificate_reading")):
+            p = PINS.get(name)
+            if not p or p.get("class") != cls or p.get("status") != "current":
+                fail(f"{e['proof_id']}: {name} is absent or not a current {cls} pin")
+            fresh = FRESH.get(name)
+            if fresh is None:
+                fail(f"{e['proof_id']}: {name} was not elaborated from {p['file']}")
+            if lean_gate.sha(fresh["type_expr"]) != p["type_expr_sha256"]:
+                fail(f"{e['proof_id']}: {name} elaborated expression differs from its pinned hash")
+            if lean_gate.norm(p["type"]) != lean_gate.norm(fresh["type_pp"]):
+                fail(f"{e['proof_id']}: recorded type of {name} differs from its elaborated statement\n"
+                     f"  recorded:   {p['type']}\n  elaborated: {lean_gate.norm(fresh['type_pp'])}")
+            has_real = "Real" in fresh["type_expr"]
+            if cls == "certificate_mirror" and (has_real or "Nat" not in fresh["type_expr"]):
+                fail(f"{e['proof_id']}: mirror {name} is not a natural-number statement")
+            if cls == "certificate_reading" and not has_real:
+                fail(f"{e['proof_id']}: reading {name} is not a real-valued statement")
         rlt_form = e["written_goal"] if e["convention"] == "NAT-DEF" else e["checked_goal"]
-        lean_form = APPROVED[e["lean_mirror"]]["type"]
+        lean_form = lean_gate.norm(FRESH[e["lean_mirror"]]["type_pp"])
         try:
             a, b2 = parse(rlt_form), parse(lean_form)
         except ValueError as err:
             fail(f"{e['proof_id']}: correspondence parse error: {err}")
         if a != b2:
-            fail(f"{e['proof_id']}: RLT goal and Lean mirror differ structurally\n  RLT:  {a}\n  Lean: {b2}")
+            fail(f"{e['proof_id']}: RLT goal and elaborated Lean mirror differ structurally\n  RLT:  {a}\n  Lean: {b2}")
 
         tampered = re.sub(r"\(inst (\w+) \(x (\d+)\)", lambda m: f"(inst {m.group(1)} (x {int(m.group(2)) + 1})", ct, count=1)
         if tampered == ct:
@@ -230,7 +256,7 @@ def main():
         if tp.returncode != 1 or "REJECT" not in tp.stdout:
             fail(f"{e['proof_id']}: tampered copy was not rejected (exit {tp.returncode})")
         print(f"RLT ACCEPT {e['proof_id']} [{e['obligation']}, {e['scope']}]; mirror {e['lean_mirror']} "
-              f"structurally equal; tampered copy REJECT")
+              f"(freshly elaborated) structurally equal; reading {e['lean_real_reading']} real-valued; tampered copy REJECT")
     print(f"RLT certificate gate passed: {len(entries)} certificates at rlt {REG['rlt_revision'][:12]}")
 
 

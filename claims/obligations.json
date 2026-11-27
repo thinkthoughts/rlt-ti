@@ -1,5 +1,5 @@
 {
- "schema": "rlt-ti obligation register v2 (RLT-TI-001b)",
+ "schema": "rlt-ti obligation register v2 (RLT-TI-001b; updated RLT-TI-001c)",
  "sources": {
   "A": "Nicolosi, SSRN 6636339 (sources/manifest.json); PDF page = printed page + 1",
   "N": "Nicolosi, Why True Intelligence, 2026-11-25 (sources/why-true-intelligence.json); PDF page = printed page + 1"
@@ -19,7 +19,7 @@
   "unsupported": "outside the tool's formal language",
   "not_applicable": "axis has no content for this obligation"
  },
- "evidence_classes": "Lean pins classify each statement as universal_theorem, algebraic_identity, closed_numeral_fact, counterexample, definedness_hazard, definition or certificate_mirror (claims/approved-statements.json). finite_check marks exact rational checks in check.py, which are finite evidence only. Physical evidence: none registered.",
+ "evidence_classes": "Lean pins classify each statement as universal_theorem, algebraic_identity, closed_numeral_fact, counterexample, definedness_hazard, definition, certificate_mirror (ℕ) or certificate_reading (ℝ) (claims/statement-pins.json; independent review pending). finite_check marks exact rational checks in check.py, which are finite evidence only. Physical evidence: none registered.",
  "validated_by": "scripts/check_register.py",
  "obligations": [
   {
@@ -740,13 +740,16 @@
     }
    ],
    "original_claim": "Magnetic source attribution is the first gate (N); our extension: known device-current changes identify the device coupling.",
-   "checked_proposition": "Two known distinct inputs with invariant intercept identify the coupling; linear attribution is identifiable iff the observation model has trivial kernel; heart-locked current and passive sums are non-identifiable; designed samples identify (β, k, b).",
+   "checked_proposition": "Two known distinct inputs with invariant intercept identify the coupling; linear attribution is identifiable iff the observation model has trivial kernel; heart-locked current and passive sums are non-identifiable; designed samples identify (β, k, b). Two distinct currents identify both the coupling and the invariant intercept (two_currents_identify); identifiability is separate from conditioning: estimate errors are bounded by 2ε/|I₂ − I₁| (coupling) and ε(|I₁| + |I₂|)/|I₂ − I₁| (intercept), growing as the currents approach each other.",
    "added_premises": [
     "invariant heart and ambient contributions across conditions",
     "linear observation model",
     "exact known inputs"
    ],
    "lean": [
+    "RLT.TI.Acceptance.coupling_estimate_error",
+    "RLT.TI.Acceptance.intercept_estimate_error",
+    "RLT.TI.Acceptance.two_currents_identify",
     "RLT.TI.Audit.heart_locked_current_nonidentifiable",
     "RLT.TI.Audit.passive_nonidentifiable",
     "RLT.TI.Resolution.attribution_identifiable_iff",
@@ -774,7 +777,7 @@
     },
     "lean": {
      "value": "passed_within_scope",
-     "scope": "interference_unique, attribution_identifiable_iff, excitation_*"
+     "scope": "interference_unique, attribution_identifiable_iff, excitation_*, two_currents_identify, coupling/intercept_estimate_error"
     },
     "rlt": {
      "value": "passed_within_scope",
@@ -792,7 +795,7 @@
    "findings": [
     "A-14"
    ],
-   "open": "Vector coupling, geometry and motion dependence; physical availability of the excitation design.",
+   "open": "Vector coupling, geometry and motion dependence; physical availability of the excitation design. Experimental feasibility: invariance of the intercept across excitation conditions and exact knowledge of the injected currents.",
    "next_milestone": "RLT-TI-003/004"
   },
   {
@@ -801,12 +804,14 @@
    "origin": "independent extension",
    "source_locators": [],
    "original_claim": "Our extension: sensitivity of the two-condition coupling estimate to additive measurement error.",
-   "checked_proposition": "|β̂ − β| ≤ 2ε/|v − u| for |e₁|, |e₂| ≤ ε, exact inputs and invariant intercept.",
+   "checked_proposition": "|β̂ − β| ≤ 2ε/|v − u| for |e₁|, |e₂| ≤ ε, exact inputs and invariant intercept. RLT-TI-001c adds the coupling and intercept estimate bounds for the two-current design.",
    "added_premises": [
     "exact inputs",
     "invariant intercept and coupling"
    ],
    "lean": [
+    "RLT.TI.Acceptance.coupling_estimate_error",
+    "RLT.TI.Acceptance.intercept_estimate_error",
     "RLT.TI.Audit.interference_error_bound",
     "RLT.TI.interference_error_scaled"
    ],
@@ -937,9 +942,17 @@
     }
    ],
    "original_claim": "A defines pairwise 1:1 PLV and states PLV and coherence are complementary estimators of the same structure; N lists lag, relative phase, phase and frequency locking, drift, coherence and recovery as candidate relationships.",
-   "checked_proposition": "Under a constant mismatch δ per sample, sampled 1:1 PLV = |e^{inδ} − 1| / (n |e^{iδ} − 1|) ≤ 2/(n |e^{iδ} − 1|), and equals 0 over whole mismatch cycles; rhythms with p ω₁ = q ω₂ have p:q PLV exactly 1; single-segment coherence equals 1 identically. No universal measure is selected.",
+   "checked_proposition": "Five distinct statements under a constant per-sample mismatch δ: (1) e^{iδ} ≠ 1 iff δ is not an integer multiple of 2π (non-aliased); (2) 1:1 PLV ≤ 2/(n·|e^{iδ} − 1|) (inverse window length); (3) 1:1 PLV = 0 over complete mismatch cycles; (4) 1:1 PLV is not monotone in n (δ = −π/2: 1, 0, 1/5 at n = 1, 4, 5); (5) positive integer indices p, q with p·ω₁ = q·ω₂ give p:q PLV = 1 (real-valued harmonic_lock retained). Paired example: on samples t = 0,1,2,3 with φ₁ = (π/2)t, φ₂ = πt, 1:1 PLV = 0 and 2:1 PLV = 1. Single-segment coherence equals 1 identically. No universal measure is selected.",
    "added_premises": [],
    "lean": [
+    "RLT.TI.Acceptance.exp_neg_quarter_turn",
+    "RLT.TI.Acceptance.harmonic_lock_nat",
+    "RLT.TI.Acceptance.mismatchPLV",
+    "RLT.TI.Acceptance.mismatchPLV_complete_cycles",
+    "RLT.TI.Acceptance.mismatchPLV_le_inv_window",
+    "RLT.TI.Acceptance.mismatchPLV_not_monotone",
+    "RLT.TI.Acceptance.nonaliased_iff",
+    "RLT.TI.Acceptance.paired_example",
     "RLT.TI.Audit.msc_single_segment_is_one",
     "RLT.TI.Resolution.harmonic_lock",
     "RLT.TI.Resolution.plv",
@@ -960,7 +973,7 @@
     },
     "lean": {
      "value": "passed_within_scope",
-     "scope": "plv_linear_mismatch*, harmonic_lock, msc_single_segment_is_one"
+     "scope": "plv_linear_mismatch*, Acceptance.mismatchPLV_*, nonaliased_iff, harmonic_lock(_nat), paired_example, msc_single_segment_is_one"
     },
     "rlt": {
      "value": "unsupported",

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# RLT-TI-001b full acceptance suite. Fails closed at the first failing gate.
+# RLT-TI-001c technical verification suite. Fails closed at the first failing gate.
+# Release acceptance (independent review) is separate: scripts/verify-release.sh.
 #   bash scripts/verify-audit.sh RLT_CHECKOUT
 # RLT_CHECKOUT: a clean checkout of thinkthoughts/rlt at the revision pinned in
 # rlt/certificates.json. Independent RLT verification is required, never optional.
@@ -25,5 +26,16 @@ python3 check.py --source sources/ssrn-6636339.pdf
 python3 -m unittest discover -s tests -v
 step "9. Optimized-mode probe";                  python3 scripts/check_optimized.py
 step "10. Obligation register";                  python3 scripts/check_register.py
-step "11. Adversarial gate probes";              python3 scripts/probe_gates.py "$RLT" --json .lake/probe-results.json
-echo; echo "ACCEPTANCE SUITE PASSED"
+step "11. Release-acceptance state"
+set +e; REL="$(python3 scripts/check_release.py)"; REL_EXIT=$?; set -e
+echo "$REL"
+REVIEW="$(python3 -c 'import json; print(json.load(open("claims/statement-pins.json"))["review_status"])')"
+if [ "$REVIEW" = "pending" ] && [ $REL_EXIT -ne 0 ] && echo "$REL" | grep -q "independent review is 'pending'"; then
+  echo "PASS release acceptance correctly refuses while independent review is pending"
+elif [ "$REVIEW" = "approved" ] && [ $REL_EXIT -eq 0 ]; then
+  echo "PASS release acceptance passes with an approved, bound independent review"
+else
+  echo "FAIL release-acceptance state inconsistent (review_status=$REVIEW, exit=$REL_EXIT)"; exit 1
+fi
+step "12. Adversarial gate probes";              python3 scripts/probe_gates.py "$RLT" --json .lake/probe-results.json
+echo; echo "TECHNICAL VERIFICATION PASSED (independent review: $REVIEW)"

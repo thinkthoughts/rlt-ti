@@ -15,4 +15,4 @@ srcDir = "lean"
 [[lean_lib]]
 name = "TIAudit"
 srcDir = "lean"
-roots = ["Extensions", "Audit", "Resolution"]
+roots = ["Extensions", "Audit", "Resolution", "Acceptance"]

@@ -65,3 +65,23 @@ Status in registers and READMEs is checked against the verification artifacts by
 | `rlt-ti` | TI mathematics, pins, certificates, measurement specification and software |
 | `rlt-diy` | P-1 … P-9 as methodology and templates (pin file, certificate registry, source gate, probe harness) |
 | `rlt` | general proof infrastructure: an ordered-field sort, induction, finite sums (audit §6.3), each as a separately reviewed proposal |
+
+## Additions from RLT-TI-001c
+
+### P-10 Technical verification is separate from release acceptance
+*Extends workflow step 6 and the integration contract.*
+
+Technical gates may pass while review is pending; they report the review state without deciding it. A separate release gate requires an explicit approved status and a separately recorded independent review whose record binds the exact SHA-256 of every reviewed artifact, so any later change invalidates the release. The proposers' identities are recorded and excluded as reviewers, and tooling never writes a review. Probes confirm the refusals, with one fixture-based control in a throwaway copy.
+*Evidence:* RLT-TI-001c B-01; `scripts/check_release.py`; probes A1–A7.
+
+### P-11 Registered source inventory
+*Extends P-1.*
+
+The set of proof sources checked is itself registered and compared exactly with the files on disk (excluding dependencies and build output) and with the build configuration's roots. A new source file fails the gate until it is registered.
+*Evidence:* B-02; probes I1–I3.
+
+### P-12 Human-readable statements are verified, not trusted
+*Extends P-1 and P-3.*
+
+Recorded statement text must equal what the proof assistant prints for the pinned expression in the same run. Cross-checker correspondence uses freshly elaborated statements, never recorded text, and checks the number system of each mirror (ℕ instance) and reading (ℝ).
+*Evidence:* B-03; probes T1–T3.

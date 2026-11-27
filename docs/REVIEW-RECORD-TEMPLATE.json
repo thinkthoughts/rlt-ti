@@ -1,0 +1,12 @@
+{
+ "_instructions": "Template for an independent review record. The reviewer (never a proposer identity listed in claims/statement-pins.json) copies this to claims/reviews/<review_id>.json, sets claims/statement-pins.json review_status to \"approved\" and review_record to <review_id> (only when the decision is approved), then records the SHA-256 of every file in the reviewed artifact set (scripts/check_release.py reviewed_artifacts) as they stand after that edit. Remove this _instructions field. A signed commit or tag by the reviewer containing the record is recommended.",
+ "review_id": "RLT-TI-REVIEW-001",
+ "reviewer": {"name": "", "kind": "human | AI-assisted human | AI system", "affiliation": "", "contact": ""},
+ "independence": "Statement of the reviewer's independence from the proposers and the author.",
+ "date": "YYYY-MM-DD",
+ "decision": "approved | changes_requested | rejected",
+ "scope": "What was reviewed: statement fidelity, classifications, certificate readings, register status.",
+ "reviewed_commit": "40-hex commit SHA (informative; the artifact digests are binding)",
+ "artifacts": {"path/relative/to/repo": "sha256"},
+ "signature": {"method": "git-signed-commit | gpg-detached | none", "reference": ""}
+}

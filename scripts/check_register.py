@@ -15,7 +15,7 @@ import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 reg = json.loads((ROOT / "claims/obligations.json").read_text())
-pins = json.loads((ROOT / "claims/approved-statements.json").read_text())["declarations"]
+pins = json.loads((ROOT / "claims/statement-pins.json").read_text())["declarations"]
 certs = json.loads((ROOT / "rlt/certificates.json").read_text())["certificates"]
 m = re.search(r"PASS: finite exact checks ([\d,TI-]+);", (ROOT / "check.py").read_text())
 finite = {f"TI-{x[-2:]}" for x in m.group(1).split(",")} if m else set()
