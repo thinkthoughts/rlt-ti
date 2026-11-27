@@ -1,0 +1,8 @@
+; RLT-TI-001a audit: TI-02 zero-weight masking, closed instance scaled by 2.
+; Weights (1/2, 1/2, 0), pair values (1, 1, 0): 2S = 1*1 + 1*1 + 0*0 = 2, so S = 1 while PLV_ME = 0.
+(rlt-goal
+  (id TI001a.TI02.zero_weight_masking)
+  (convention NAT-LOGIC)
+  (goal "1 × 1 + 1 × 1 + 0 × 0 = 2")
+  (mode unconditional)
+  (axioms ROBINSON-Q))

@@ -1,0 +1,137 @@
+{
+ "RLT.TI.Audit.average_bounds": {
+  "file": "lean/Audit.lean",
+  "sha256": "23a8e06abee7df79532f759d7be36160b05a0429c2bade75123fbb78956a629e",
+  "type": "∀ {ι : Type u_1} (s : Finset ι), s.Nonempty → ∀ (f : ι → ℝ), (∀ i ∈ s, 0 ≤ f i) → (∀ i ∈ s, f i ≤ 1) → 0 ≤ (∑ i ∈ s, f i) / ↑s.card ∧ (∑ i ∈ s, f i) / ↑s.card ≤ 1"
+ },
+ "RLT.TI.Audit.divergence_decreases": {
+  "file": "lean/Audit.lean",
+  "sha256": "a64ee0406484a42757faa69953ba3feb2eb68696bce96840574b6e048b4e505f",
+  "type": "|0 - Real.exp (-1)| < |0 - Real.exp (-0)|"
+ },
+ "RLT.TI.Audit.full_sync_of_pos_weights": {
+  "file": "lean/Audit.lean",
+  "sha256": "4a1f932eaac6c6ff8a5c960363c5eb449eebe6d81d4704eac805fc400079cee4",
+  "type": "∀ (a b c x y z : ℝ), 0 < a → 0 < b → 0 < c → a + b + c = 1 → x ≤ 1 → y ≤ 1 → z ≤ 1 → a * x + b * y + c * z = 1 → x = 1 ∧ y = 1 ∧ z = 1"
+ },
+ "RLT.TI.Audit.heart_locked_current_nonidentifiable": {
+  "file": "lean/Audit.lean",
+  "sha256": "8b6e41842a390e131246f7766c0bb2f2c3529691c363b107cfaee5561bd0de51",
+  "type": "∀ (β k α g Bamb : ℝ) (c : ℝ → ℝ) (t : ℝ), β * c t + k * (α * c t) + Bamb = (β + g * α) * c t + (k - g) * (α * c t) + Bamb"
+ },
+ "RLT.TI.Audit.interference_error_bound": {
+  "file": "lean/Audit.lean",
+  "sha256": "2905f4ac58a070a5b1838ca7f0acae5959c9e7d7975dac36aa1dba35f6f3ec90",
+  "type": "∀ (h b u v e1 e2 ε : ℝ), v - u ≠ 0 → |e1| ≤ ε → |e2| ≤ ε → |(h + b * v + e2 - (h + b * u + e1)) / (v - u) - b| ≤ 2 * ε / |v - u|"
+ },
+ "RLT.TI.Audit.margin_not_viability_is_trivial": {
+  "file": "lean/Audit.lean",
+  "sha256": "f656066ff0567bb46c86b84d1bc744b59b1ccca745ad75d6745b971092b61e55",
+  "type": "(∃ s c amplitude, s = 1 ∧ 0 < s - c ∧ ¬amplitude ≤ 1) ↔ True"
+ },
+ "RLT.TI.Audit.margin_vacuous_below_range": {
+  "file": "lean/Audit.lean",
+  "sha256": "6d249273437ce2384109312519f24369ef330a79acae5f9fd38f0c0b09d5834c",
+  "type": "∀ (s c : ℝ), 0 ≤ s → c < 0 → 0 < s - c"
+ },
+ "RLT.TI.Audit.msc_single_segment_is_one": {
+  "file": "lean/Audit.lean",
+  "sha256": "4e76813be4e5499c4930e123cfd168e59ec4803f689f66256cb40ee0b8d33d52",
+  "type": "∀ (X Y : ℂ), X ≠ 0 → Y ≠ 0 → ‖X * (starRingEnd ℂ) Y‖ ^ 2 / (‖X‖ ^ 2 * ‖Y‖ ^ 2) = 1"
+ },
+ "RLT.TI.Audit.passive_nonidentifiable": {
+  "file": "lean/Audit.lean",
+  "sha256": "a9b039b15ac5732b7af2ebc302a7de8010c4b58cf16320ed9f507e2a9d9592a9",
+  "type": "∀ (H I g : ℝ), H + I = H + g + (I - g)"
+ },
+ "RLT.TI.Audit.plvDisc_bounds": {
+  "file": "lean/Audit.lean",
+  "sha256": "ed839e647e049872273857eb45263e96832fec84bcf577b449854af669ff1f4c",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : Fin n → ℝ), 0 ≤ RLT.TI.Audit.plvDisc δ ∧ RLT.TI.Audit.plvDisc δ ≤ 1"
+ },
+ "RLT.TI.Audit.plvDisc_offset_invariant": {
+  "file": "lean/Audit.lean",
+  "sha256": "768b670311638173e53e1cd6174dc8d01e14536ca11d8ab8ce5c41767f901ec0",
+  "type": "∀ {n : ℕ} (δ : Fin n → ℝ) (c : ℝ), (RLT.TI.Audit.plvDisc fun k => δ k + c) = RLT.TI.Audit.plvDisc δ"
+ },
+ "RLT.TI.Audit.plv_junk_zero": {
+  "file": "lean/Audit.lean",
+  "sha256": "39f20de05d413988b6ad967b0fb62e5faadc577aa011e68f7396ab16e2a09bbd",
+  "type": "∀ (φ : ℝ → ℝ) {a b : ℝ}, ¬IntervalIntegrable (fun τ => Complex.exp (↑(φ τ) * Complex.I)) MeasureTheory.MeasureSpace.volume a b → ∫ (τ : ℝ) in a..b, Complex.exp (↑(φ τ) * Complex.I) = 0"
+ },
+ "RLT.TI.Audit.plv_window_le_one": {
+  "file": "lean/Audit.lean",
+  "sha256": "9265d43d1fb68f4f887ad235d2394a030f396287529660ec8a9607eef13d70d2",
+  "type": "∀ (φ : ℝ → ℝ) {T t : ℝ}, 0 < T → ‖1 / ↑T * ∫ (τ : ℝ) in t - T..t, Complex.exp (↑(φ τ) * Complex.I)‖ ≤ 1"
+ },
+ "RLT.TI.Audit.snet_single_system_is_zero": {
+  "file": "lean/Audit.lean",
+  "sha256": "56a918d25922f615205dd39f37c1a917c0ce2f66ede82ecf13b830a8688883d0",
+  "type": "∀ (C : ℝ), 2 / (1 * (1 - 1)) * C = 0"
+ },
+ "RLT.TI.Audit.sync_margin_positive_outside_safe_set": {
+  "file": "lean/Audit.lean",
+  "sha256": "40e66460e5408658be744dfc57b08b44c3db33ef5270bdcd676a842683ed4e99",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (θ : Fin n → ℝ) (wHM wHE wME : ℝ), wHM + wHE + wME = 1 → have p := RLT.TI.Audit.plvDisc fun k => θ k - θ k; have S := wHM * p + wHE * p + wME * p; have amplitude := 2; 0 < S - 1 / 2 ∧ ¬amplitude ≤ 1"
+ },
+ "RLT.TI.Audit.uncoupled_full_lock": {
+  "file": "lean/Audit.lean",
+  "sha256": "848bf97133ead957614ae78a1f8c0dbd68b2463d072787e0b3078a517f2001e9",
+  "type": "∀ {n : ℕ}, 0 < n → ∀ (ω a b : ℝ) (t : Fin n → ℝ), (RLT.TI.Audit.plvDisc fun k => ω * t k + a - (ω * t k + b)) = 1"
+ },
+ "RLT.TI.Audit.zero_weight_masks": {
+  "file": "lean/Audit.lean",
+  "sha256": "b5f73c76d5b73863e7ecd8248cbd978132eddefd3d3c51eb0e9ac3e2ee69af11",
+  "type": "1 / 2 * 1 + 1 / 2 * 1 + 0 * 0 = 1"
+ },
+ "RLT.TI.centroid_not_peak": {
+  "file": "lean/TI.lean",
+  "sha256": "ab75eea250b1a81844de6f7022fd2d124fcf888d236bc661a43a806f6cc31d3e",
+  "type": "(10 + 30) / 2 = 20 ∧ 20 ≠ 10 ∧ 20 ≠ 30"
+ },
+ "RLT.TI.constant_phase_difference": {
+  "file": "lean/TI.lean",
+  "sha256": "f5a316cc0793caf85799dce83faa5c4f2ca84e4c4b4928b100e696aa82fa5c53",
+  "type": "∀ (w t a b : ℝ), w * t + a - (w * t + b) = a - b"
+ },
+ "RLT.TI.convex_bound": {
+  "file": "lean/TI.lean",
+  "sha256": "c148cf9489236d8b7c93d4b678a703664654a39f3ff8761b313365f84ef83ce3",
+  "type": "∀ (a b c x y z : ℝ), 0 ≤ a → 0 ≤ b → 0 ≤ c → a + b + c = 1 → 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → 0 ≤ z → z ≤ 1 → 0 ≤ a * x + b * y + c * z ∧ a * x + b * y + c * z ≤ 1"
+ },
+ "RLT.TI.interference_error_scaled": {
+  "file": "lean/Extensions.lean",
+  "sha256": "0caac82595c2af111e8fd1c135a10c2050970351cc677878c5ed7c9bc97da6b6",
+  "type": "∀ (h b u v e1 e2 : ℝ), v - u ≠ 0 → ((h + b * v + e2 - (h + b * u + e1)) / (v - u) - b) * (v - u) = e2 - e1"
+ },
+ "RLT.TI.interference_unique": {
+  "file": "lean/TI.lean",
+  "sha256": "faf57598b998473ed00d658d8f16185ddd3d9cef3a977c4257bcb68fbce2a87e",
+  "type": "∀ (h b u v : ℝ), v - u ≠ 0 → (h + b * v - (h + b * u)) / (v - u) = b"
+ },
+ "RLT.TI.lead_time_positive": {
+  "file": "lean/TI.lean",
+  "sha256": "6371eb12590b8693a5e47c2ba9fdd8292c572759b292b3d8552a6649a193e097",
+  "type": "∀ (failure baseline sync : ℝ), 0 < Min.min failure baseline - sync ↔ sync < failure ∧ sync < baseline"
+ },
+ "RLT.TI.margin_not_viability": {
+  "file": "lean/TI.lean",
+  "sha256": "41926dd649e800940c986c3f76fd301fb9aea32f543de0ba59f3399709c70dff",
+  "type": "∃ s c amplitude, s = 1 ∧ 0 < s - c ∧ ¬amplitude ≤ 1"
+ },
+ "RLT.TI.margin_positive": {
+  "file": "lean/TI.lean",
+  "sha256": "f0dc5cf91a5c03475e24b1aba059120de03a7927e7b61f51490ae083a3585a4e",
+  "type": "∀ (s c : ℝ), 0 < s - c ↔ c < s"
+ },
+ "RLT.TI.relative_phase_error": {
+  "file": "lean/Extensions.lean",
+  "sha256": "485db419d1beef6fc031bd791128eb9cf281b0fb7cbfd4586d26fbaca0e59953",
+  "type": "∀ (w t a b d1 d2 : ℝ), w * (t + d1) + a - (w * (t + d2) + b) - (w * t + a - (w * t + b)) = w * (d1 - d2)"
+ },
+ "RLT.TI.signed_weight_counterexample": {
+  "file": "lean/TI.lean",
+  "sha256": "e44993fb317ef612a9e59650079ea5ed3e14a426c3c78f6774b1b4a8ffac721c",
+  "type": "2 + -1 + 0 = 1 ∧ 1 < 2 * 1 + -1 * 0 + 0 * 0"
+ }
+}

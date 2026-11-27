@@ -1,0 +1,9 @@
+; RLT-TI-001a audit: TI-09 centroid counterexample, closed instance.
+; Unit masses at bins 10 and 30: first moment 1*10 + 1*30 equals centroid 20 times total mass (1+1),
+; and the centroid 20 differs from both mass-bearing bins.
+(rlt-goal
+  (id TI001a.TI09.centroid_not_peak)
+  (convention NAT-LOGIC)
+  (goal "1 × 10 + 1 × 30 = 20 × (1 + 1) ∧ ¬(20 = 10) ∧ ¬(20 = 30)")
+  (mode unconditional)
+  (axioms ROBINSON-Q))

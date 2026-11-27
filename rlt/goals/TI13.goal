@@ -1,0 +1,8 @@
+; RLT-TI-001a audit: TI-13 intercept cancellation, parametric in the intercept h.
+; With coupling b = 2 and known inputs u = 1, v = 4: Y(v) = Y(u) + b(v - u) for every h.
+(rlt-goal
+  (id TI001a.TI13.intercept_cancels)
+  (convention NAT-LOGIC)
+  (goal "∀h. h + 2 × 4 = (h + 2 × 1) + 2 × 3")
+  (mode unconditional)
+  (axioms ROBINSON-Q))

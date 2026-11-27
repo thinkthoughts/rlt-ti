@@ -1,0 +1,8 @@
+; RLT-TI-001a audit: TI-12 lead-time ordering, closed instance only.
+; Synchronization crossing at 3 precedes baseline crossing 5 and failure 7.
+(rlt-goal
+  (id TI001a.TI12.ordering_instance)
+  (convention NAT-DEF)
+  (goal "3 < 5 ∧ 3 < 7")
+  (mode unconditional)
+  (axioms ROBINSON-Q))

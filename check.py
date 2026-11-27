@@ -20,6 +20,8 @@ def plv_squared(xs,ys):
     return Q(a*a+b*b,len(xs)**2)
 
 def checks():
+    # RLT-TI-001a A-03: assertions carry every check; refuse to report PASS without them.
+    if not __debug__: raise RuntimeError('assertions disabled (python -O); finite checks not executed')
     h=m=(0,0,0,0); e=(0,1,2,3)
     assert tuple(plv_squared(x,y) for x,y in [(h,m),(h,e),(m,e)])==(1,0,0)
     assert 2*1-1*0==2

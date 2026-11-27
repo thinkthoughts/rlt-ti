@@ -1,0 +1,64 @@
+# RLT-TI-001a audit verification run, 2026-11-27T08:58:20Z
+# command: bash scripts/verify-audit.sh <rlt checkout at 0ecc148e80b8f3f5086d25fabc297ffc228346f4>
+# Lean 4.34.1 (5045d0056413), Mathlib d13f23b723b8, Python 3.13.18, rustc 1.97.0
+info: lean/TI.lean:54:0: 'RLT.TI.convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:55:0: 'RLT.TI.signed_weight_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:56:0: 'RLT.TI.constant_phase_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:57:0: 'RLT.TI.margin_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:58:0: 'RLT.TI.margin_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:59:0: 'RLT.TI.centroid_not_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:60:0: 'RLT.TI.lead_time_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:61:0: 'RLT.TI.interference_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8925 jobs).
+'RLT.TI.convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.signed_weight_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.constant_phase_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.margin_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.margin_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.centroid_not_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.lead_time_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.interference_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.interference_error_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.relative_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom policy passed for 10 theorems
+'RLT.TI.Audit.msc_single_segment_is_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.heart_locked_current_nonidentifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.plvDisc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.plv_window_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.plv_junk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.zero_weight_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.full_sync_of_pos_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.uncoupled_full_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.plvDisc_offset_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.margin_vacuous_below_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.margin_not_viability_is_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.sync_margin_positive_outside_safe_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.divergence_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.average_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.snet_single_system_is_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.interference_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.Audit.passive_nonidentifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit axiom policy passed for 17 theorems
+Statement pins passed for 27 theorems
+PASS: finite exact checks TI-02,03,04,05,09,12,13,14; no kernel verification
+test_empty_window (test_checks.Checks.test_empty_window) ... ok
+test_finite_checks (test_checks.Checks.test_finite_checks) ... PASS: finite exact checks TI-02,03,04,05,09,12,13,14; no kernel verification
+ok
+test_mismatched_window (test_checks.Checks.test_mismatched_window) ... ok
+test_nontrivial_squared_plv (test_checks.Checks.test_nontrivial_squared_plv) ... ok
+test_source_rejects_modified_bytes (test_checks.Checks.test_source_rejects_modified_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.028s
+
+OK
+PASS: tests refuse to pass under python -O
+PASS sources/ssrn-6636339.pdf: 193617 bytes, sha256 b9f90aab71344fe6f4f5054cfd80d558ab7e0c3df4bf73faf34fd814f27dd609
+PASS sources/1795609168026.pdf: 1302115 bytes, sha256 9d6978c95329a32243e09f78f8df8de14c26c34807301bf339c5c4e9dedf38d0
+WARNING tracked PDF in Git: 1795609168026.pdf (redistribution permission not established)
+WARNING tracked PDF in Git: ssrn-6636339.pdf (redistribution permission not established)
+RLT ACCEPT TI001a.TI02.zero_weight_masking.rlt
+RLT ACCEPT TI001a.TI09.centroid_not_peak.rlt
+RLT ACCEPT TI001a.TI12.ordering_instance.rlt
+RLT ACCEPT TI001a.TI13.intercept_cancels.rlt
+EXIT=0
