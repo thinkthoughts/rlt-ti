@@ -201,7 +201,7 @@ Technical verification step 11 asserts the same refusal, and probes A1–A6 refu
 
 ## 7. Technical verification from a clean checkout
 
-Run on 2026-11-27, 15:07–16:03 UTC, in a new directory, from GitHub; log in `evidence/RLT-TI-001c-clean-run.txt`.
+Run on 2026-11-27, 15:04–16:03 UTC, in a new directory, from GitHub; log in `evidence/RLT-TI-001c-clean-run.txt`.
 
 ```sh
 git clone --branch rlt-ti-001a https://github.com/thinkthoughts/rlt-ti     # HEAD 185a8c4b36882d58367520cc4f106182cf09fbae
