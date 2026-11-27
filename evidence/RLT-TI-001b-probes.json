@@ -7,7 +7,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL RLT.TI.margin_positive: STATEMENT CHANGED",
-  "seconds": 82
+  "seconds": 84
  },
  {
   "id": "L2",
@@ -17,7 +17,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL RLT.TI.extra_fact: declared but not pinned (theorem coverage incomplete)",
-  "seconds": 88
+  "seconds": 76
  },
  {
   "id": "L3",
@@ -27,7 +27,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL RLT.TI.Resolution.cheat: unapproved declaration kind axiom",
-  "seconds": 92
+  "seconds": 64
  },
  {
   "id": "L4",
@@ -37,7 +37,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL stray: outside the RLT.TI namespace",
-  "seconds": 94
+  "seconds": 44
  },
  {
   "id": "L5",
@@ -47,7 +47,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL RLT.TI.Resolution.leadTimeOpt: DEFINITION BODY CHANGED",
-  "seconds": 97
+  "seconds": 24
  },
  {
   "id": "L6",
@@ -57,7 +57,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL elaboration of lean/Resolution.lean:",
-  "seconds": 94
+  "seconds": 24
  },
  {
   "id": "L7",
@@ -67,7 +67,7 @@
   "exit": 1,
   "intended_outcome": true,
   "evidence": "FAIL approved file lacks metadata field review_status",
-  "seconds": 93
+  "seconds": 23
  },
  {
   "id": "L8",
@@ -77,7 +77,7 @@
   "exit": 0,
   "intended_outcome": true,
   "evidence": "Lean gate passed: 53 theorems, 6 definitions; per file {'lean/TI.lean': 8, 'lean/Extensions.lean': 2, 'lean/Audit.lean': 17, 'lean/Resolution.lean': 26}; axioms within ['Classical.choice', 'Quot.sound', 'propext']; all statements match claims/approved-statements.json",
-  "seconds": 86
+  "seconds": 24
  },
  {
   "id": "R1",

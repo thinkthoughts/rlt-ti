@@ -16,7 +16,7 @@ Authorized by the project owner (RLT-TI-001b instructions): register TI-15 and T
 | Mathematical baseline | `9e85dc57e663f2d4c5c7d5bc6552471c5dae4967` |
 | Audit commit (RLT-TI-001a) | `c3d52f1dcb40b6038ecbe57bec374e230de78cb7` |
 | Owner commits on this branch | `60de62c` (delete `ssrn-6636339.pdf`), `a671fa2` (delete `1795609168026.pdf`) |
-| Resolution commit (RLT-TI-001b) | recorded in `evidence/RLT-TI-001b-clean-run.txt` and §7 |
+| Resolution commit (RLT-TI-001b) | `ffff21b48a5cf9263103951e3d049a03853e9a8d` (verified clean, §7); evidence recorded in the following commit |
 | `thinkthoughts/rlt` (checker) | `0ecc148e80b8f3f5086d25fabc297ffc228346f4`, rustc 1.97.0; unchanged |
 | `thinkthoughts/rlt-diy` | `c35127a7e173cbecd6490c8bba80800881e4a6b2`; unchanged |
 | Lean / Mathlib | 4.34.1 (`5045d0056413`) / `d13f23b723b8a846827a245b89c10fc7d3f11612` |
@@ -180,13 +180,41 @@ Tally: **10 Resolved** (A-01, A-02, A-03, A-06, A-11, A-21, A-22, A-23, A-25, A-
 | G1 | register lists a theorem the pins do not attribute to it | `check_register.py` | fail | 1 | yes | `FAIL TI-06: lean list ['RLT.TI.convex_bound'] != pins citing it []` |
 | G2 | register claims physical validation | `check_register.py` | fail | 1 | yes | `FAIL TI-01: physical axis passed without an evidence register` |
 
-20/20 probes produced the intended outcome (development run; repeated in the clean run, §7).
+20/20 probes produced the intended outcome (identical outcomes in the development run and the clean run, §7).
 
 ---
 
 ## 7. Clean-checkout reproduction
 
-CLEAN_RUN
+Run on 2026-11-27 (10:22–10:36 UTC) in a new directory, from GitHub, with no reused `.lake` or build output. Full log: `evidence/RLT-TI-001b-clean-run.txt`; probe results: `evidence/RLT-TI-001b-probes.json`.
+
+```sh
+git clone --branch rlt-ti-001a https://github.com/thinkthoughts/rlt-ti      # HEAD ffff21b48a5cf9263103951e3d049a03853e9a8d
+git clone https://github.com/thinkthoughts/rlt && git -C rlt checkout 0ecc148e80b8f3f5086d25fabc297ffc228346f4
+cp <locally supplied originals> rlt-ti/sources/                              # git status clean; 0 tracked PDFs
+cd rlt-ti && lake exe cache get
+bash scripts/verify-audit.sh ../rlt                                          # exit 0, 704 s
+```
+
+Toolchain: Lean 4.34.1, Python 3.13.18, rustc 1.97.0 (RLT `rust-toolchain.toml`). The Mathlib `.olean` files were unpacked from the local Mathlib cache, which holds the artifacts downloaded from `cache.mathlib.org` earlier in this session; the project and its `.lake` directory were new.
+
+| Step | Gate | Result |
+|---|---|---|
+| 1 | `check_sources.py --require-local` | both originals PASS (size, SHA-256); no tracked PDF or original |
+| 2 | `check_manifest.py` | 9 packages at manifest revisions; Lean 4.34.1 |
+| 3 | `verify-lean.sh` (unchanged baseline) | `Axiom policy passed for 10 theorems` |
+| 4 | `check_audit_axioms.py` | `Audit axiom policy passed for 17 theorems` |
+| 5 | `lake build TIAudit` | build completed (8,927 jobs) |
+| 6 | `lean_gate.py --check` | 53 theorems, 6 definitions; per file 8 / 2 / 17 / 26; axioms within the three standard; all statements match approved pins |
+| 7 | `check_rlt_certs.py ../rlt` | 4 certificates ACCEPT at `0ecc148`; mirrors structurally equal; 4 tampered copies REJECT |
+| 8 | `check.py --source …`, unittest | source PASS; finite checks PASS (8 obligations); 5 tests OK |
+| 9 | `check_optimized.py` | intended guard failure under `-O`; control 5/5 |
+| 10 | `check_register.py` | 16 obligations; Lean within scope 15/16; RLT instances 4/16; finite 8/16; physical 0/16 |
+| 11 | `probe_gates.py` | **20/20** intended outcomes |
+
+Final line: `ACCEPTANCE SUITE PASSED`.
+
+The commit that adds this evidence changes only `evidence/` and this document; every verified file is byte-identical to `ffff21b` (check with `git diff --stat ffff21b HEAD`).
 
 ---
 
