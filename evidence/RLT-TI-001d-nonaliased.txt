@@ -1,0 +1,11 @@
+# RLT-TI-001d C-05: nonaliased_iff confirmed against the pinned Mathlib build
+# 2026-11-27T16:24:23Z
+# rlt-ti branch base: e87ce85a2650952be132784225dd9895235a41ed (+ RLT-TI-001d working changes; lean/Acceptance.lean statement of nonaliased_iff unchanged since 185a8c4)
+# Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+# Mathlib checkout: d13f23b723b8a846827a245b89c10fc7d3f11612 (lake-manifest: d13f23b723b8a846827a245b89c10fc7d3f11612)
+# Pinned type_expr_sha256: c2fbcd8c78a4cb3b698529652da73f2ae84b659b99d44ba54312673481d48d08
+$ lake env lean -DwarningAsError=true .lake/nonaliased.lean
+RLT.TI.Acceptance.nonaliased_iff : ∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 ↔ ∀ (m : ℤ), δ ≠ ↑m * (2 * Real.pi)
+'RLT.TI.Acceptance.nonaliased_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Complex.exp_eq_one_iff : ∀ {x : ℂ}, Complex.exp x = 1 ↔ ∃ n, x = ↑n * (2 * ↑Real.pi * Complex.I)
+exit=0

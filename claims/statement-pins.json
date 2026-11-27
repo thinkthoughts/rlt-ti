@@ -25,6 +25,19 @@
   "vacuous": "retained baseline record proved equivalent to True"
  },
  "declarations": {
+  "RLT.TI.Acceptance.coupling_design_criterion": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ (H k I₁ I₂ e₁ e₂ ε τ : ℝ), 0 ≤ ε → 0 < τ → I₂ - I₁ ≠ 0 → 2 * ε / τ ≤ |I₂ - I₁| → |e₁| ≤ ε → |e₂| ≤ ε → |(H + k * I₂ + e₂ - (H + k * I₁ + e₁)) / (I₂ - I₁) - k| ≤ τ",
+   "type_expr_sha256": "5d72589369334b2703b5d87b23cfa2cb59c722f48191864ae714aae0bc4619d6",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-14"
+   ],
+   "status": "current",
+   "note": "C-04: sufficient separation |I₂ − I₁| ≥ 2ε/τ gives coupling error ≤ τ under the existing model; the hypothesis 0 ≤ ε is carried from the stated criterion and is not needed for the implication; no noise floor or physical feasibility is asserted."
+  },
   "RLT.TI.Acceptance.coupling_estimate_error": {
    "file": "lean/Acceptance.lean",
    "kind": "theorem",
@@ -122,7 +135,7 @@
     "TI-16"
    ],
    "status": "current",
-   "note": "B-04 (4): PLV 1, 0, 1/5 at n = 1, 4, 5 for δ = -π/2: not monotone in window length."
+   "note": "B-04 (4), C-02: three-point counterexample (PLV 1, 0, 1/5 at n = 1, 4, 5 for δ = −π/2) showing that PLV need not be monotone in window length."
   },
   "RLT.TI.Acceptance.nonaliased_iff": {
    "file": "lean/Acceptance.lean",
@@ -147,6 +160,19 @@
    ],
    "status": "current",
    "note": "Same four samples: 1:1 PLV 0 and 2:1 PLV 1."
+  },
+  "RLT.TI.Acceptance.plvWindowOpt_bounds": {
+   "file": "lean/Acceptance.lean",
+   "kind": "theorem",
+   "type": "∀ (φ : ℝ → ℝ) (T t : ℝ) {v : ℝ}, RLT.TI.Resolution.plvWindowOpt φ T t = some v → 0 ≤ v ∧ v ≤ 1",
+   "type_expr_sha256": "f16cdcfe8624a202bdf4cbb6c190a284841ad72de8ef9518ffb19ab08e8ee5ef",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-01",
+    "TI-10"
+   ],
+   "status": "current",
+   "note": "C-01: the defined (option-valued) window PLV lies in [0,1]; distinct from the total-valued expression bound Audit.plv_window_le_one."
   },
   "RLT.TI.Acceptance.two_currents_identify": {
    "file": "lean/Acceptance.lean",
@@ -251,7 +277,7 @@
     "TI-16"
    ],
    "status": "current",
-   "note": "Degenerate single-segment coherence."
+   "note": "C-03: the single-segment magnitude-squared coherence expression |X·conj Y|²/(|X|²|Y|²) equals 1 whenever both complex coefficients X and Y are nonzero. General multi-segment (averaged) coherence estimation is a different estimator and is not formalized."
   },
   "RLT.TI.Audit.passive_nonidentifiable": {
    "file": "lean/Audit.lean",
@@ -324,7 +350,7 @@
     "TI-10"
    ],
    "status": "current",
-   "note": "Holds for every phase function because non-integrable integrals evaluate to 0; read with plvWindowOpt."
+   "note": "Total-valued mathematical expression: holds for every phase function because Lean evaluates a non-integrable integral to 0. The defined measurement quantity is RLT.TI.Resolution.plvWindowOpt, bounded by RLT.TI.Acceptance.plvWindowOpt_bounds (C-01)."
   },
   "RLT.TI.Audit.snet_single_system_is_zero": {
    "file": "lean/Audit.lean",

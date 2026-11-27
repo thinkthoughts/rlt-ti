@@ -1,0 +1,24 @@
+{
+ "assessment_id": "RLT-TI-ASSESS-001",
+ "kind": "independent mathematical assessment (not a release review record)",
+ "assessor": {"name": "DeepSeek", "kind": "AI system", "relayed_by": "project owner (thinkthoughts)"},
+ "date": "2026-11-27",
+ "decision": "ACCEPT WITH QUALIFICATIONS",
+ "summary": "No mathematical errors were identified in the inspected Lean statements. Five narrowly scoped qualifications were raised (C-01 to C-05).",
+ "inspected": "Mathematical artifacts supplied to the assessor by the project owner, at or before rlt-ti-001a e87ce85a2650952be132784225dd9895235a41ed. The exact files and digests seen by the assessor were not recorded by the assessor.",
+ "limitations": [
+  "The assessor could not execute Lean or RLT; its findings rest on reading the supplied statements, not on running the checkers.",
+  "The assessor had limited access to docs/RLT-TI-001c-ACCEPTANCE.md.",
+  "Machine confirmation of nonaliased_iff and of all other statements rests on the technical verification evidence (evidence/RLT-TI-001d-nonaliased.txt, evidence/RLT-TI-001d-clean-run.txt), not on the assessment."
+ ],
+ "qualifications": {
+  "C-01": "Add an option-valued window PLV bound; distinguish the defined measurement quantity from the total-valued expression (TI-01, TI-10).",
+  "C-02": "Replace prose claiming that PLV oscillates with the conclusion of the three-point counterexample: PLV need not be monotone in window length.",
+  "C-03": "State that the single-segment MSC expression equals 1 with both complex coefficients nonzero; keep it distinct from multi-segment estimation.",
+  "C-04": "Clarify engineering conditioning; formalize the sufficient design criterion |I₂ − I₁| ≥ 2ε/τ ⇒ coupling error ≤ τ.",
+  "C-05": "Record the assessment accurately; confirm nonaliased_iff through the pinned Mathlib build; do not treat the qualified assessment as unconditional release approval."
+ },
+ "secondary_review": "ChatGPT reviewed the findings (relayed by the project owner).",
+ "release_effect": "None. This assessment is not a release approval. Release acceptance (scripts/check_release.py) requires review_status \"approved\" in claims/statement-pins.json and a separate record in claims/reviews/ with decision \"approved\" binding the final reviewed artifact set; no such record exists.",
+ "resolution": "docs/RLT-TI-001d-FINAL-REVIEW.md"
+}

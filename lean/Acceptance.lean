@@ -1,4 +1,5 @@
 import Resolution
+import Audit
 
 /-!
 # RLT-TI-001c acceptance corrections
@@ -13,11 +14,30 @@ conditioning (error amplification) and from experimental feasibility (whether th
 intercept really stays invariant across excitation conditions — an assumption).
 
 `lean/Resolution.lean` is unchanged; every statement concerns its stated model.
+
+RLT-TI-001d additions (final mathematical acceptance corrections):
+* C-01 `plvWindowOpt_bounds`: the defined (option-valued) window PLV lies in
+  [0, 1]; `RLT.TI.Audit.plv_window_le_one` keeps its total-function semantics.
+* C-04 `coupling_design_criterion`: a sufficient current-separation criterion
+  derived from `coupling_estimate_error`.
 -/
 
 namespace RLT.TI.Acceptance
 
 open Complex Finset RLT.TI.Resolution
+
+/-! ## C-01 (TI-01, TI-10): defined window PLV -/
+
+/-- C-01. Whenever the option-valued window PLV is defined (`some v`, i.e. T > 0
+and the phasor is interval-integrable on the window), its value lies in [0, 1].
+This is the bound for the defined measurement quantity; the total-valued
+expression bound `RLT.TI.Audit.plv_window_le_one` is retained separately. -/
+theorem plvWindowOpt_bounds (φ : ℝ → ℝ) (T t : ℝ) {v : ℝ}
+    (h : plvWindowOpt φ T t = some v) : 0 ≤ v ∧ v ≤ 1 := by
+  unfold plvWindowOpt at h
+  split_ifs at h with hc
+  obtain rfl := Option.some.inj h
+  exact ⟨norm_nonneg _, RLT.TI.Audit.plv_window_le_one φ hc.1⟩
 
 /-! ## B-04 (TI-16) -/
 
@@ -160,5 +180,20 @@ theorem intercept_estimate_error (H k I₁ I₂ e₁ e₂ ε : ℝ) (hI : I₂ -
       _ ≤ ε * |I₂| + ε * |I₁| := by gcongr
       _ = ε * (|I₁| + |I₂|) := by ring
   exact div_le_div_of_nonneg_right this (abs_nonneg _)
+
+/-- C-04. Sufficient design criterion derived from `coupling_estimate_error`:
+for ε ≥ 0, a target accuracy τ > 0 and distinct currents, a separation
+|I₂ − I₁| ≥ 2ε/τ guarantees coupling-estimate error at most τ, under the same
+measurement model (invariant intercept, exact known currents, additive reading
+errors bounded by ε). It states no noise floor and no physical feasibility. -/
+theorem coupling_design_criterion (H k I₁ I₂ e₁ e₂ ε τ : ℝ) (_hε : 0 ≤ ε) (hτ : 0 < τ)
+    (hI : I₂ - I₁ ≠ 0) (hsep : 2 * ε / τ ≤ |I₂ - I₁|) (he₁ : |e₁| ≤ ε) (he₂ : |e₂| ≤ ε) :
+    |((H + k * I₂ + e₂) - (H + k * I₁ + e₁)) / (I₂ - I₁) - k| ≤ τ := by
+  have hpos : 0 < |I₂ - I₁| := abs_pos.2 hI
+  have hb := coupling_estimate_error H k I₁ I₂ e₁ e₂ ε hI he₁ he₂
+  have h2 : 2 * ε ≤ |I₂ - I₁| * τ := (div_le_iff₀ hτ).1 hsep
+  have h3 : 2 * ε / |I₂ - I₁| ≤ τ := by
+    rw [div_le_iff₀ hpos]; linarith
+  exact hb.trans h3
 
 end RLT.TI.Acceptance

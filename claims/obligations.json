@@ -1,5 +1,5 @@
 {
- "schema": "rlt-ti obligation register v2 (RLT-TI-001b; updated RLT-TI-001c)",
+ "schema": "rlt-ti obligation register v2 (RLT-TI-001b; updated RLT-TI-001c, RLT-TI-001d)",
  "sources": {
   "A": "Nicolosi, SSRN 6636339 (sources/manifest.json); PDF page = printed page + 1",
   "N": "Nicolosi, Why True Intelligence, 2026-11-25 (sources/why-true-intelligence.json); PDF page = printed page + 1"
@@ -34,9 +34,10 @@
     }
    ],
    "original_claim": "For pairwise phase-locking values estimated over a window T, 0 ≤ PLV ≤ 1.",
-   "checked_proposition": "Sampled PLV of n > 0 phase differences lies in [0,1]; continuous window PLV ≤ 1 for T > 0; option-valued versions are defined exactly when n > 0, resp. T > 0 and the phasor is interval-integrable.",
+   "checked_proposition": "Sampled PLV of n > 0 phase differences lies in [0,1]. Two continuous-window statements are distinguished: (a) the total-valued mathematical expression ‖(1/T)∫ e^{iφ}‖ ≤ 1 for every φ and T > 0 (Audit.plv_window_le_one), which a non-integrable phasor satisfies through Lean's junk value 0; (b) the defined measurement quantity plvWindowOpt φ T t, which is some v exactly when T > 0 and the phasor is interval-integrable, and then 0 ≤ v ≤ 1 (Acceptance.plvWindowOpt_bounds).",
    "added_premises": [],
    "lean": [
+    "RLT.TI.Acceptance.plvWindowOpt_bounds",
     "RLT.TI.Audit.plvDisc",
     "RLT.TI.Audit.plvDisc_bounds",
     "RLT.TI.Audit.plv_window_le_one",
@@ -56,7 +57,7 @@
     },
     "lean": {
      "value": "passed_within_scope",
-     "scope": "plvDisc_bounds, plv_window_le_one, plvOpt_bounds"
+     "scope": "plvDisc_bounds, plvOpt_bounds, plv_window_le_one (total-valued), plvWindowOpt_bounds (defined quantity)"
     },
     "rlt": {
      "value": "unsupported",
@@ -555,9 +556,10 @@
     }
    ],
    "original_claim": "Quantities require T > 0, nonzero amplitudes, positive spectral denominators and nonzero phase delay.",
-   "checked_proposition": "Option-valued PLV, window PLV, S_net and lead time are none exactly when undefined; Lean total-function junk values (0) are exhibited as hazards.",
+   "checked_proposition": "Option-valued PLV, window PLV, S_net and lead time are none exactly when undefined. For the window PLV, the defined measurement quantity (plvWindowOpt = some v) is bounded in [0,1] (plvWindowOpt_bounds), while the total-valued expression (plv_window_le_one) and the junk-value results (plv_junk_zero, snet_single_system_is_zero) are retained as records of Lean's total-function semantics.",
    "added_premises": [],
    "lean": [
+    "RLT.TI.Acceptance.plvWindowOpt_bounds",
     "RLT.TI.Audit.plv_junk_zero",
     "RLT.TI.Audit.plv_window_le_one",
     "RLT.TI.Audit.snet_single_system_is_zero",
@@ -583,7 +585,7 @@
     },
     "lean": {
      "value": "passed_within_scope",
-     "scope": "plvOpt, plvWindowOpt, snetOpt, leadTimeOpt and characterizations"
+     "scope": "plvOpt, plvWindowOpt (+ plvWindowOpt_bounds), snetOpt, leadTimeOpt and characterizations"
     },
     "rlt": {
      "value": "unsupported",
@@ -740,13 +742,14 @@
     }
    ],
    "original_claim": "Magnetic source attribution is the first gate (N); our extension: known device-current changes identify the device coupling.",
-   "checked_proposition": "Two known distinct inputs with invariant intercept identify the coupling; linear attribution is identifiable iff the observation model has trivial kernel; heart-locked current and passive sums are non-identifiable; designed samples identify (β, k, b). Two distinct currents identify both the coupling and the invariant intercept (two_currents_identify); identifiability is separate from conditioning: estimate errors are bounded by 2ε/|I₂ − I₁| (coupling) and ε(|I₁| + |I₂|)/|I₂ − I₁| (intercept), growing as the currents approach each other.",
+   "checked_proposition": "Two known distinct inputs with invariant intercept identify the coupling; linear attribution is identifiable iff the observation model has trivial kernel; heart-locked current and passive sums are non-identifiable; designed samples identify (β, k, b). Two distinct currents identify both the coupling and the invariant intercept (two_currents_identify); identifiability is separate from conditioning: estimate errors are bounded by 2ε/|I₂ − I₁| (coupling) and ε(|I₁| + |I₂|)/|I₂ − I₁| (intercept), growing as the currents approach each other. Exact identifiability holds for every pair of distinct currents; practical estimation requires a current separation appropriate to the measurement uncertainty and the desired accuracy. Sufficient design criterion (coupling_design_criterion): for ε ≥ 0, τ > 0 and |I₂ − I₁| ≥ 2ε/τ, the coupling-estimate error is at most τ under the same model and error assumptions; no universal noise floor or physical feasibility is asserted.",
    "added_premises": [
     "invariant heart and ambient contributions across conditions",
     "linear observation model",
     "exact known inputs"
    ],
    "lean": [
+    "RLT.TI.Acceptance.coupling_design_criterion",
     "RLT.TI.Acceptance.coupling_estimate_error",
     "RLT.TI.Acceptance.intercept_estimate_error",
     "RLT.TI.Acceptance.two_currents_identify",
@@ -810,6 +813,7 @@
     "invariant intercept and coupling"
    ],
    "lean": [
+    "RLT.TI.Acceptance.coupling_design_criterion",
     "RLT.TI.Acceptance.coupling_estimate_error",
     "RLT.TI.Acceptance.intercept_estimate_error",
     "RLT.TI.Audit.interference_error_bound",
@@ -942,7 +946,7 @@
     }
    ],
    "original_claim": "A defines pairwise 1:1 PLV and states PLV and coherence are complementary estimators of the same structure; N lists lag, relative phase, phase and frequency locking, drift, coherence and recovery as candidate relationships.",
-   "checked_proposition": "Five distinct statements under a constant per-sample mismatch δ: (1) e^{iδ} ≠ 1 iff δ is not an integer multiple of 2π (non-aliased); (2) 1:1 PLV ≤ 2/(n·|e^{iδ} − 1|) (inverse window length); (3) 1:1 PLV = 0 over complete mismatch cycles; (4) 1:1 PLV is not monotone in n (δ = −π/2: 1, 0, 1/5 at n = 1, 4, 5); (5) positive integer indices p, q with p·ω₁ = q·ω₂ give p:q PLV = 1 (real-valued harmonic_lock retained). Paired example: on samples t = 0,1,2,3 with φ₁ = (π/2)t, φ₂ = πt, 1:1 PLV = 0 and 2:1 PLV = 1. Single-segment coherence equals 1 identically. No universal measure is selected.",
+   "checked_proposition": "Five distinct statements under a constant per-sample mismatch δ: (1) e^{iδ} ≠ 1 iff δ is not an integer multiple of 2π (non-aliased); (2) 1:1 PLV ≤ 2/(n·|e^{iδ} − 1|) (inverse window length); (3) 1:1 PLV = 0 over complete mismatch cycles; (4) 1:1 PLV need not be monotone in window length (three-point counterexample, δ = −π/2: 1, 0, 1/5 at n = 1, 4, 5); (5) positive integer indices p, q with p·ω₁ = q·ω₂ give p:q PLV = 1 (real-valued harmonic_lock retained). Paired example: on samples t = 0,1,2,3 with φ₁ = (π/2)t, φ₂ = πt, 1:1 PLV = 0 and 2:1 PLV = 1. The single-segment magnitude-squared coherence expression |X·conj Y|²/(|X|²|Y|²) equals 1 whenever both complex coefficients are nonzero; general multi-segment (averaged) coherence estimation is distinct and unformalized. No universal measure is selected.",
    "added_premises": [],
    "lean": [
     "RLT.TI.Acceptance.exp_neg_quarter_turn",

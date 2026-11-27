@@ -99,7 +99,7 @@ Input: an independent inspection by ChatGPT of the RLT-TI-001b resolution report
 
 **Paired example** (`paired_example`): on the same four samples t = 0, 1, 2, 3, with φ₁ = (π/2)·t and φ₂ = π·t, the 1:1 PLV is exactly 0 and the 2:1 PLV is exactly 1.
 
-The bound in (2) is an upper envelope. (4) shows that the PLV itself oscillates under it as the window changes. No universal synchronization observable is selected; choosing a measure per pair remains author decision D-15.
+The bound in (2) is an upper bound. (4) is a three-point counterexample establishing that PLV need not be monotone in window length (corrected in RLT-TI-001d, C-02). No universal synchronization observable is selected; choosing a measure per pair remains author decision D-15.
 
 **Regression evidence.** Each statement is pinned (class, status, obligation TI-16); probes L1/L5/L6 cover statement, body and `sorry` mutations for all pinned declarations.
 
