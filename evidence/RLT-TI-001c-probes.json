@@ -1,0 +1,342 @@
+[
+ {
+  "id": "L1",
+  "mutation": "baseline statement weakened (margin_positive → `0 < s-c ∨ True`)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.margin_positive: STATEMENT CHANGED",
+  "seconds": 118
+ },
+ {
+  "id": "L2",
+  "mutation": "unpinned `lemma` added (declaration keyword invisible to a `^theorem` regex)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.extra_fact: declared but not pinned (theorem coverage incomplete)",
+  "seconds": 118
+ },
+ {
+  "id": "L3",
+  "mutation": "`axiom` declared inside the namespace",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.Resolution.cheat: unapproved declaration kind axiom",
+  "seconds": 125
+ },
+ {
+  "id": "L4",
+  "mutation": "theorem outside the RLT.TI namespace (`_root_`)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL stray: outside the RLT.TI namespace",
+  "seconds": 137
+ },
+ {
+  "id": "L5",
+  "mutation": "definition body changed while all proofs still compile (leadTimeOpt adds `+ 0`)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.Resolution.leadTimeOpt: DEFINITION BODY CHANGED",
+  "seconds": 146
+ },
+ {
+  "id": "L6",
+  "mutation": "`sorry` in a pinned theorem",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL elaboration of lean/Resolution.lean:",
+  "seconds": 114
+ },
+ {
+  "id": "L7",
+  "mutation": "pin file stripped of review metadata",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL pin file lacks metadata field review_status",
+  "seconds": 135
+ },
+ {
+  "id": "L8",
+  "mutation": "bound variables renamed only: expression hash unchanged, recorded text now stale (B-03)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.margin_positive: RECORDED TYPE TEXT differs from the elaborated statement",
+  "seconds": 133
+ },
+ {
+  "id": "L9",
+  "mutation": "control: unmodified copy passes the Lean gate",
+  "command": "scripts/lean_gate.py",
+  "expected": "pass",
+  "exit": 0,
+  "intended_outcome": true,
+  "evidence": "Lean gate passed (technical verification): 5 registered sources; 63 theorems, 7 definitions; per file {'lean/TI.lean': 8, 'lean/Extensions.lean': 2, 'lean/Audit.lean': 17, 'lean/Resolution.lean': 26, 'lean/Acceptance.lean': 10}; axioms within ['Classical.choice', 'Quot.sound', 'propext']; statements",
+  "seconds": 139
+ },
+ {
+  "id": "R1",
+  "mutation": "pinned RLT revision differs from the checkout",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT revision 0ecc148e80b8f3f5086d25fabc297ffc228346f4 differs from pinned 0000000000000000000000000000000000000000",
+  "seconds": 0
+ },
+ {
+  "id": "R2",
+  "mutation": "certificate bytes altered (comment appended)",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI001a.TI02.zero_weight_masking: certificate SHA-256 differs from pin",
+  "seconds": 29
+ },
+ {
+  "id": "R3",
+  "mutation": "unregistered certificate present",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL certificate files differ from registry: extra={'rlt/certificates/extra.rlt'} missing=set()",
+  "seconds": 28
+ },
+ {
+  "id": "R4",
+  "mutation": "Lean mirror swapped to a different formula (TI-09 → TI-02 mirror)",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI001a.TI09.centroid_not_peak: RLT goal and elaborated Lean mirror differ structurally",
+  "seconds": 28
+ },
+ {
+  "id": "R5",
+  "mutation": "checker missing (no RLT checkout argument)",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL usage: check_rlt_certs.py RLT_CHECKOUT (the checker is required)",
+  "seconds": 0
+ },
+ {
+  "id": "S1",
+  "mutation": "registered original tracked under an innocuous name",
+  "command": "scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL tracked file notes.bin has the digest of registered original ssrn-6636339.pdf",
+  "seconds": 0
+ },
+ {
+  "id": "S2",
+  "mutation": "upper-case PDF force-added",
+  "command": "scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL tracked PDF Copy.PDF (redistribution permission not established)",
+  "seconds": 0
+ },
+ {
+  "id": "S3",
+  "mutation": "local original absent under --require-local",
+  "command": "scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL sources/1795609168026.pdf not present locally",
+  "seconds": 0
+ },
+ {
+  "id": "S4",
+  "mutation": "local original altered by one byte",
+  "command": "scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL sources/ssrn-6636339.pdf: 193617 bytes, sha256 545c449c2b2a01b42eddef91dbdc9e3f0c027ae75655b3ccc6ed9519323f13d3 (expected 193617, b9f90aab71344fe6f4f5054cfd80d558ab7e0c3df4bf73faf34fd814f27dd609)",
+  "seconds": 0
+ },
+ {
+  "id": "O1",
+  "mutation": "fail-closed guard removed from check.py",
+  "command": "scripts/check_optimized.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL unittest passed under python -O",
+  "seconds": 0
+ },
+ {
+  "id": "G1",
+  "mutation": "register lists a theorem the pins do not attribute to it",
+  "command": "scripts/check_register.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI-06: lean list ['RLT.TI.convex_bound'] != pins citing it []",
+  "seconds": 0
+ },
+ {
+  "id": "G2",
+  "mutation": "register claims physical validation",
+  "command": "scripts/check_register.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI-01: physical axis passed without an evidence register",
+  "seconds": 0
+ },
+ {
+  "id": "I1",
+  "mutation": "unregistered Lean source added in lean/ (B-02)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL unregistered Lean source lean/Extra.lean (add it to claims/lean-sources.json and lakefile.toml)",
+  "seconds": 0
+ },
+ {
+  "id": "I2",
+  "mutation": "unregistered Lean source added outside lean/ (B-02)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL unregistered Lean source tools/Stray.lean (add it to claims/lean-sources.json and lakefile.toml)",
+  "seconds": 0
+ },
+ {
+  "id": "I3",
+  "mutation": "registered source dropped from the lakefile roots (B-02)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL lean/Acceptance.lean: lakefile root None != registered (TIAudit, Acceptance)",
+  "seconds": 0
+ },
+ {
+  "id": "T1",
+  "mutation": "recorded human-readable type edited, expression hash unchanged — Lean gate (B-03)",
+  "command": "scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.Resolution.cert_TI09_nat: RECORDED TYPE TEXT differs from the elaborated statement",
+  "seconds": 135
+ },
+ {
+  "id": "T2",
+  "mutation": "recorded human-readable type edited, expression hash unchanged — certificate gate (B-03)",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI001a.TI09.centroid_not_peak: recorded type of RLT.TI.Resolution.cert_TI09_nat differs from its elaborated statement",
+  "seconds": 27
+ },
+ {
+  "id": "T3",
+  "mutation": "ℕ mirror and ℝ reading swapped in the registry (B-03)",
+  "command": "scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI001a.TI09.centroid_not_peak: RLT.TI.Resolution.cert_TI09_real is absent or not a current certificate_mirror pin",
+  "seconds": 28
+ },
+ {
+  "id": "A1",
+  "mutation": "release acceptance with independent review pending (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately recorded independent review",
+  "seconds": 0
+ },
+ {
+  "id": "A2",
+  "mutation": "review_status set to approved without a review record (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "REFUSED no review record at claims/reviews/RLT-TI-REVIEW-X.json",
+  "seconds": 0
+ },
+ {
+  "id": "A3",
+  "mutation": "reviewer is a proposer identity (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "REFUSED reviewer 'Claude (self-review)' matches proposer identity 'Claude': review is not independent",
+  "seconds": 0
+ },
+ {
+  "id": "A4",
+  "mutation": "reviewed artifact changed after review (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "REFUSED reviewed artifact claims/obligations.json changed since review (SHA-256 differs)",
+  "seconds": 0
+ },
+ {
+  "id": "A5",
+  "mutation": "review decision other than approved (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "REFUSED review decision is 'changes_requested'",
+  "seconds": 0
+ },
+ {
+  "id": "A6",
+  "mutation": "probe fixture presented outside the probe harness (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "REFUSED review record is a probe fixture",
+  "seconds": 0
+ },
+ {
+  "id": "A7",
+  "mutation": "control: fixture review bound to current digests, fixtures allowed (B-01)",
+  "command": "scripts/check_release.py",
+  "expected": "pass",
+  "exit": 0,
+  "intended_outcome": true,
+  "evidence": "Release acceptance passed: review RLT-TI-REVIEW-PROBE by PROBE-FIXTURE reviewer (probe fixture, 2026-11-27) binds 38 artifacts at their current digests",
+  "seconds": 0
+ }
+]

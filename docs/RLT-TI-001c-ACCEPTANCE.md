@@ -139,15 +139,100 @@ The bound in (2) is an upper envelope. (4) shows that the PLV itself oscillates 
 
 ## 5. Regression probe results
 
-PROBE_TABLE
+Full results: `evidence/RLT-TI-001c-probes.json` (from the clean run, §7). Probes L1–L9, R1–R5, S1–S4, O1, G1–G2 carry over from RLT-TI-001b (L8 re-expected, L9 added); I1–I3, T1–T3 and A1–A7 are new.
+
+| Probe | Mutation | Gate | Expected | Exit | Intended | Message |
+|---|---|---|---|---|---|---|
+| L1 | baseline statement weakened (margin_positive → `0 < s-c ∨ True`) | `lean_gate.py` | fail | 1 | yes | `FAIL RLT.TI.margin_positive: STATEMENT CHANGED` |
+| L2 | unpinned `lemma` added (declaration keyword invisible to a `^theorem` regex) | `lean_gate.py` | fail | 1 | yes | `FAIL RLT.TI.extra_fact: declared but not pinned (theorem coverage incomplete)` |
+| L3 | `axiom` declared inside the namespace | `lean_gate.py` | fail | 1 | yes | `FAIL RLT.TI.Resolution.cheat: unapproved declaration kind axiom` |
+| L4 | theorem outside the RLT.TI namespace (`_root_`) | `lean_gate.py` | fail | 1 | yes | `FAIL stray: outside the RLT.TI namespace` |
+| L5 | definition body changed while all proofs still compile (leadTimeOpt adds `+ 0`) | `lean_gate.py` | fail | 1 | yes | `FAIL RLT.TI.Resolution.leadTimeOpt: DEFINITION BODY CHANGED` |
+| L6 | `sorry` in a pinned theorem | `lean_gate.py` | fail | 1 | yes | `FAIL elaboration of lean/Resolution.lean:` |
+| L7 | pin file stripped of review metadata | `lean_gate.py` | fail | 1 | yes | `FAIL pin file lacks metadata field review_status` |
+| L8 | bound variables renamed only: expression hash unchanged, recorded text now stale (B-03) | `lean_gate.py` | fail | 1 | yes | `FAIL RLT.TI.margin_positive: RECORDED TYPE TEXT differs from the elaborated statement` |
+| L9 | control: unmodified copy passes the Lean gate | `lean_gate.py` | pass | 0 | yes | `Lean gate passed (technical verification): 5 registered sources; 63 theorems, 7 definitions; per file {'lean/T` |
+| R1 | pinned RLT revision differs from the checkout | `check_rlt_certs.py` | fail | 1 | yes | `FAIL RLT revision 0ecc148e80b8f3f5086d25fabc297ffc228346f4 differs from pinned 0000000000000000000000000000000` |
+| R2 | certificate bytes altered (comment appended) | `check_rlt_certs.py` | fail | 1 | yes | `FAIL TI001a.TI02.zero_weight_masking: certificate SHA-256 differs from pin` |
+| R3 | unregistered certificate present | `check_rlt_certs.py` | fail | 1 | yes | `FAIL certificate files differ from registry: extra={'rlt/certificates/extra.rlt'} missing=set()` |
+| R4 | Lean mirror swapped to a different formula (TI-09 → TI-02 mirror) | `check_rlt_certs.py` | fail | 1 | yes | `FAIL TI001a.TI09.centroid_not_peak: RLT goal and elaborated Lean mirror differ structurally` |
+| R5 | checker missing (no RLT checkout argument) | `check_rlt_certs.py` | fail | 1 | yes | `FAIL usage: check_rlt_certs.py RLT_CHECKOUT (the checker is required)` |
+| S1 | registered original tracked under an innocuous name | `check_sources.py` | fail | 1 | yes | `FAIL tracked file notes.bin has the digest of registered original ssrn-6636339.pdf` |
+| S2 | upper-case PDF force-added | `check_sources.py` | fail | 1 | yes | `FAIL tracked PDF Copy.PDF (redistribution permission not established)` |
+| S3 | local original absent under --require-local | `check_sources.py` | fail | 1 | yes | `FAIL sources/1795609168026.pdf not present locally` |
+| S4 | local original altered by one byte | `check_sources.py` | fail | 1 | yes | `FAIL sources/ssrn-6636339.pdf: 193617 bytes, sha256 545c449c2b2a01b42eddef91dbdc9e3f0c027ae75655b3ccc6ed951932` |
+| O1 | fail-closed guard removed from check.py | `check_optimized.py` | fail | 1 | yes | `FAIL unittest passed under python -O` |
+| G1 | register lists a theorem the pins do not attribute to it | `check_register.py` | fail | 1 | yes | `FAIL TI-06: lean list ['RLT.TI.convex_bound'] != pins citing it []` |
+| G2 | register claims physical validation | `check_register.py` | fail | 1 | yes | `FAIL TI-01: physical axis passed without an evidence register` |
+| I1 | unregistered Lean source added in lean/ (B-02) | `lean_gate.py` | fail | 1 | yes | `FAIL unregistered Lean source lean/Extra.lean (add it to claims/lean-sources.json and lakefile.toml)` |
+| I2 | unregistered Lean source added outside lean/ (B-02) | `lean_gate.py` | fail | 1 | yes | `FAIL unregistered Lean source tools/Stray.lean (add it to claims/lean-sources.json and lakefile.toml)` |
+| I3 | registered source dropped from the lakefile roots (B-02) | `lean_gate.py` | fail | 1 | yes | `FAIL lean/Acceptance.lean: lakefile root None != registered (TIAudit, Acceptance)` |
+| T1 | recorded human-readable type edited, expression hash unchanged — Lean gate (B-03) | `lean_gate.py` | fail | 1 | yes | `FAIL RLT.TI.Resolution.cert_TI09_nat: RECORDED TYPE TEXT differs from the elaborated statement` |
+| T2 | recorded human-readable type edited, expression hash unchanged — certificate gate (B-03) | `check_rlt_certs.py` | fail | 1 | yes | `FAIL TI001a.TI09.centroid_not_peak: recorded type of RLT.TI.Resolution.cert_TI09_nat differs from its elaborat` |
+| T3 | ℕ mirror and ℝ reading swapped in the registry (B-03) | `check_rlt_certs.py` | fail | 1 | yes | `FAIL TI001a.TI09.centroid_not_peak: RLT.TI.Resolution.cert_TI09_real is absent or not a current certificate_mi` |
+| A1 | release acceptance with independent review pending (B-01) | `check_release.py` | fail | 1 | yes | `REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately` |
+| A2 | review_status set to approved without a review record (B-01) | `check_release.py` | fail | 1 | yes | `REFUSED no review record at claims/reviews/RLT-TI-REVIEW-X.json` |
+| A3 | reviewer is a proposer identity (B-01) | `check_release.py` | fail | 1 | yes | `REFUSED reviewer 'Claude (self-review)' matches proposer identity 'Claude': review is not independent` |
+| A4 | reviewed artifact changed after review (B-01) | `check_release.py` | fail | 1 | yes | `REFUSED reviewed artifact claims/obligations.json changed since review (SHA-256 differs)` |
+| A5 | review decision other than approved (B-01) | `check_release.py` | fail | 1 | yes | `REFUSED review decision is 'changes_requested'` |
+| A6 | probe fixture presented outside the probe harness (B-01) | `check_release.py` | fail | 1 | yes | `REFUSED review record is a probe fixture` |
+| A7 | control: fixture review bound to current digests, fixtures allowed (B-01) | `check_release.py` | pass | 0 | yes | `Release acceptance passed: review RLT-TI-REVIEW-PROBE by PROBE-FIXTURE reviewer (probe fixture, 2026-11-27) bi` |
+
+**34/34** probes produced the intended outcome.
 
 ## 6. Release acceptance refuses pending review
 
-RELEASE_REFUSAL
+Clean checkout at `185a8c4`, after the technical suite passed:
+
+```text
+$ python3 scripts/check_release.py
+REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately recorded independent review
+Release acceptance refused (1 reason(s)); technical verification is reported separately by scripts/verify-audit.sh
+release gate exit=1
+
+$ bash scripts/verify-release.sh ../rlt
+TECHNICAL VERIFICATION PASSED (independent review: pending)
+== Release acceptance (independent review)
+REFUSED independent review is 'pending': …
+verify-release exit=1
+```
+
+Technical verification step 11 asserts the same refusal, and probes A1–A6 refuse each way a release could be faked or go stale. Probe A7 shows the gate can pass, using a fixture review in a throwaway copy only.
 
 ## 7. Technical verification from a clean checkout
 
-CLEAN_RUN
+Run on 2026-11-27, 15:07–16:03 UTC, in a new directory, from GitHub; log in `evidence/RLT-TI-001c-clean-run.txt`.
+
+```sh
+git clone --branch rlt-ti-001a https://github.com/thinkthoughts/rlt-ti     # HEAD 185a8c4b36882d58367520cc4f106182cf09fbae
+git clone https://github.com/thinkthoughts/rlt && git -C rlt checkout 0ecc148e80b8f3f5086d25fabc297ffc228346f4
+cp <locally supplied originals> rlt-ti/sources/                             # git status clean; 0 tracked PDFs
+cd rlt-ti && lake exe cache get
+bash scripts/verify-audit.sh ../rlt                                         # exit 0, 1,650 s
+python3 scripts/check_release.py                                            # exit 1 (pending review)
+bash scripts/verify-release.sh ../rlt                                       # technical pass, then release refused; exit 1, 1,666 s
+```
+
+Lean 4.34.1, Python 3.13.18, rustc 1.97.0. As in RLT-TI-001b, the Mathlib build files were unpacked from the session's local Mathlib cache; the project and its `.lake` were new.
+
+| Step | Gate | Result |
+|---|---|---|
+| 1 | sources (`--require-local`) | both originals PASS; no tracked PDF or original |
+| 2 | manifest | 9 packages at manifest revisions; Lean 4.34.1 |
+| 3 | baseline `verify-lean.sh` (unchanged) | 10 theorems, axiom policy passed |
+| 4 | audit axiom reports | 17 theorems passed |
+| 5 | `lake build TIAudit` | completed |
+| 6 | Lean gate | 5 registered sources; 63 theorems, 7 definitions; statements and recorded types match pins; review pending |
+| 7 | RLT certificates at `0ecc148` | 4 ACCEPT; mirrors freshly elaborated and structurally equal; ℕ mirrors and ℝ readings confirmed; 4 tampered copies REJECT |
+| 8 | finite checks, tests | 8 obligations; 5 tests OK |
+| 9 | optimized-mode probe | intended guard failure |
+| 10 | register | 16 obligations; Lean 15/16; RLT 4/16; finite 8/16; physical 0/16 |
+| 11 | release-acceptance state | refuses while review pending (intended) |
+| 12 | adversarial probes | **34/34** intended outcomes |
+
+Final line: `TECHNICAL VERIFICATION PASSED (independent review: pending)`.
+
+The commit adding this evidence changes only `evidence/` and this document (`git diff --stat 185a8c4 HEAD`).
 
 ## 8. Remaining before final acceptance
 
