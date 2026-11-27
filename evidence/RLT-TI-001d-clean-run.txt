@@ -1,0 +1,170 @@
+# RLT-TI-001d clean-checkout verification, started 2026-11-27T16:27:42Z
+$ git clone --branch rlt-ti-001a https://github.com/thinkthoughts/rlt-ti
+rlt-ti HEAD: 7e85991fffd4e9bf920b619f613010a2999f9190
+$ git clone https://github.com/thinkthoughts/rlt && git checkout 0ecc148e80b8f3f5086d25fabc297ffc228346f4
+rlt HEAD: 0ecc148e80b8f3f5086d25fabc297ffc228346f4
+$ cp <locally supplied originals> rlt-ti/sources/
+git status --porcelain (expect empty): []
+tracked PDFs: 0
+lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+python: Python 3.13.18
+rustc: rustc 1.97.0 (2d8144b78 2026-07-07)
+$ lake exe cache get
+Decompressed 8907 already-cached file(s)
+$ bash scripts/verify-audit.sh ../rlt
+
+== 1. Source identity and redistribution
+PASS sources/ssrn-6636339.pdf: 193617 bytes, sha256 b9f90aab71344fe6f4f5054cfd80d558ab7e0c3df4bf73faf34fd814f27dd609
+PASS sources/1795609168026.pdf: 1302115 bytes, sha256 9d6978c95329a32243e09f78f8df8de14c26c34807301bf339c5c4e9dedf38d0
+Source gate passed: 2 registered originals verified; no tracked PDF or original
+
+== 2. Toolchain and dependency manifest
+Manifest gate passed: 9 packages at manifest revisions; Lean 4.34.1
+
+== 3. Baseline acceptance (unchanged script)
+info: lean/TI.lean:54:0: 'RLT.TI.convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:55:0: 'RLT.TI.signed_weight_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:56:0: 'RLT.TI.constant_phase_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:57:0: 'RLT.TI.margin_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:58:0: 'RLT.TI.margin_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:59:0: 'RLT.TI.centroid_not_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:60:0: 'RLT.TI.lead_time_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/TI.lean:61:0: 'RLT.TI.interference_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8925 jobs).
+'RLT.TI.convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.signed_weight_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.constant_phase_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.margin_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.margin_not_viability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.centroid_not_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.lead_time_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.interference_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.interference_error_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.TI.relative_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom policy passed for 10 theorems
+
+== 4. Audit axiom reports
+Audit axiom policy passed for 17 theorems
+
+== 5. Library build (TIAudit)
+Build completed successfully (8928 jobs).
+
+== 6. Lean statement gate
+Lean gate passed (technical verification): 5 registered sources; 65 theorems, 7 definitions; per file {'lean/TI.lean': 8, 'lean/Extensions.lean': 2, 'lean/Audit.lean': 17, 'lean/Resolution.lean': 26, 'lean/Acceptance.lean': 12}; axioms within ['Classical.choice', 'Quot.sound', 'propext']; statements and recorded types match claims/statement-pins.json; independent review: pending
+
+== 7. Independent RLT certificates
+RLT ACCEPT TI001a.TI02.zero_weight_masking [TI-02, closed instance]; mirror RLT.TI.Resolution.cert_TI02_nat (freshly elaborated) structurally equal; reading RLT.TI.Resolution.cert_TI02_real real-valued; tampered copy REJECT
+RLT ACCEPT TI001a.TI09.centroid_not_peak [TI-09, closed instance]; mirror RLT.TI.Resolution.cert_TI09_nat (freshly elaborated) structurally equal; reading RLT.TI.Resolution.cert_TI09_real real-valued; tampered copy REJECT
+RLT ACCEPT TI001a.TI12.ordering_instance [TI-12, closed instance]; mirror RLT.TI.Resolution.cert_TI12_nat (freshly elaborated) structurally equal; reading RLT.TI.Resolution.cert_TI12_real real-valued; tampered copy REJECT
+RLT ACCEPT TI001a.TI13.intercept_cancels [TI-13, universal in h; specific b, u, v]; mirror RLT.TI.Resolution.cert_TI13_nat (freshly elaborated) structurally equal; reading RLT.TI.Resolution.cert_TI13_real real-valued; tampered copy REJECT
+RLT certificate gate passed: 4 certificates at rlt 0ecc148e80b8
+
+== 8. Finite checks and regression tests
+PASS: source SHA-256 and size
+PASS: finite exact checks TI-02,03,04,05,09,12,13,14; no kernel verification
+test_empty_window (test_checks.Checks.test_empty_window) ... ok
+test_finite_checks (test_checks.Checks.test_finite_checks) ... PASS: finite exact checks TI-02,03,04,05,09,12,13,14; no kernel verification
+ok
+test_mismatched_window (test_checks.Checks.test_mismatched_window) ... ok
+test_nontrivial_squared_plv (test_checks.Checks.test_nontrivial_squared_plv) ... ok
+test_source_rejects_modified_bytes (test_checks.Checks.test_source_rejects_modified_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+OK
+
+== 9. Optimized-mode probe
+PASS optimized-mode probe: unittest -O fails with exactly the guard error in test_finite_checks (4 other tests ok); check.py -O refused at entry; control run 5/5 ok
+
+== 10. Obligation register
+Register gate passed: 16 obligations; Lean within scope 15/16; RLT instances 4/16; finite checks 8/16; physical 0/16
+
+== 11. Release-acceptance state
+REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately recorded independent review
+Release acceptance refused (1 reason(s)); technical verification is reported separately by scripts/verify-audit.sh
+PASS release acceptance correctly refuses while independent review is pending
+
+== 12. Adversarial gate probes
+OK  L1 exit=1 baseline statement weakened (margin_positive → `0 < s-c ∨ True`)
+     FAIL RLT.TI.margin_positive: STATEMENT CHANGED
+OK  L2 exit=1 unpinned `lemma` added (declaration keyword invisible to a `^theorem` regex)
+     FAIL RLT.TI.extra_fact: declared but not pinned (theorem coverage incomplete)
+OK  L3 exit=1 `axiom` declared inside the namespace
+     FAIL RLT.TI.Resolution.cheat: unapproved declaration kind axiom
+OK  L4 exit=1 theorem outside the RLT.TI namespace (`_root_`)
+     FAIL stray: outside the RLT.TI namespace
+OK  L5 exit=1 definition body changed while all proofs still compile (leadTimeOpt adds `+ 0`)
+     FAIL RLT.TI.Resolution.leadTimeOpt: DEFINITION BODY CHANGED
+OK  L6 exit=1 `sorry` in a pinned theorem
+     FAIL elaboration of lean/Resolution.lean:
+OK  L7 exit=1 pin file stripped of review metadata
+     FAIL pin file lacks metadata field review_status
+OK  L8 exit=1 bound variables renamed only: expression hash unchanged, recorded text now stale (B-03)
+     FAIL RLT.TI.margin_positive: RECORDED TYPE TEXT differs from the elaborated statement
+OK  L9 exit=0 control: unmodified copy passes the Lean gate
+     Lean gate passed (technical verification): 5 registered sources; 65 theorems, 7 definitions; per file {'lean/TI.lean': 8, 'lean/Extensions.lean': 2, 'lean/Audit.lean': 17, 'lean/Resolution.lean': 26, 
+OK  R1 exit=1 pinned RLT revision differs from the checkout
+     FAIL RLT revision 0ecc148e80b8f3f5086d25fabc297ffc228346f4 differs from pinned 0000000000000000000000000000000000000000
+OK  R2 exit=1 certificate bytes altered (comment appended)
+     FAIL TI001a.TI02.zero_weight_masking: certificate SHA-256 differs from pin
+OK  R3 exit=1 unregistered certificate present
+     FAIL certificate files differ from registry: extra={'rlt/certificates/extra.rlt'} missing=set()
+OK  R4 exit=1 Lean mirror swapped to a different formula (TI-09 → TI-02 mirror)
+     FAIL TI001a.TI09.centroid_not_peak: RLT goal and elaborated Lean mirror differ structurally
+OK  R5 exit=1 checker missing (no RLT checkout argument)
+     FAIL usage: check_rlt_certs.py RLT_CHECKOUT (the checker is required)
+OK  S1 exit=1 registered original tracked under an innocuous name
+     FAIL tracked file notes.bin has the digest of registered original ssrn-6636339.pdf
+OK  S2 exit=1 upper-case PDF force-added
+     FAIL tracked PDF Copy.PDF (redistribution permission not established)
+OK  S3 exit=1 local original absent under --require-local
+     FAIL sources/1795609168026.pdf not present locally
+OK  S4 exit=1 local original altered by one byte
+     FAIL sources/ssrn-6636339.pdf: 193617 bytes, sha256 545c449c2b2a01b42eddef91dbdc9e3f0c027ae75655b3ccc6ed9519323f13d3 (expected 193617, b9f90aab71344fe6f4f5054cfd80d558ab7e0c3df4bf73faf34fd814f27dd609)
+OK  O1 exit=1 fail-closed guard removed from check.py
+     FAIL unittest passed under python -O
+OK  G1 exit=1 register lists a theorem the pins do not attribute to it
+     FAIL TI-06: lean list ['RLT.TI.convex_bound'] != pins citing it []
+OK  G2 exit=1 register claims physical validation
+     FAIL TI-01: physical axis passed without an evidence register
+OK  I1 exit=1 unregistered Lean source added in lean/ (B-02)
+     FAIL unregistered Lean source lean/Extra.lean (add it to claims/lean-sources.json and lakefile.toml)
+OK  I2 exit=1 unregistered Lean source added outside lean/ (B-02)
+     FAIL unregistered Lean source tools/Stray.lean (add it to claims/lean-sources.json and lakefile.toml)
+OK  I3 exit=1 registered source dropped from the lakefile roots (B-02)
+     FAIL lean/Acceptance.lean: lakefile root None != registered (TIAudit, Acceptance)
+OK  T1 exit=1 recorded human-readable type edited, expression hash unchanged — Lean gate (B-03)
+     FAIL RLT.TI.Resolution.cert_TI09_nat: RECORDED TYPE TEXT differs from the elaborated statement
+OK  T2 exit=1 recorded human-readable type edited, expression hash unchanged — certificate gate (B-03)
+     FAIL TI001a.TI09.centroid_not_peak: recorded type of RLT.TI.Resolution.cert_TI09_nat differs from its elaborated statement
+OK  T3 exit=1 ℕ mirror and ℝ reading swapped in the registry (B-03)
+     FAIL TI001a.TI09.centroid_not_peak: RLT.TI.Resolution.cert_TI09_real is absent or not a current certificate_mirror pin
+OK  A1 exit=1 release acceptance with independent review pending (B-01)
+     REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately recorded independent review
+OK  A2 exit=1 review_status set to approved without a review record (B-01)
+     REFUSED no review record at claims/reviews/RLT-TI-REVIEW-X.json
+OK  A3 exit=1 reviewer is a proposer identity (B-01)
+     REFUSED reviewer 'Claude (self-review)' matches proposer identity 'Claude': review is not independent
+OK  A4 exit=1 reviewed artifact changed after review (B-01)
+     REFUSED reviewed artifact claims/obligations.json changed since review (SHA-256 differs)
+OK  A5 exit=1 review decision other than approved (B-01)
+     REFUSED review decision is 'changes_requested'
+OK  A6 exit=1 probe fixture presented outside the probe harness (B-01)
+     REFUSED review record is a probe fixture
+OK  A8 exit=1 qualified assessment decision presented as a release review (C-05)
+     REFUSED review decision is 'ACCEPT WITH QUALIFICATIONS'
+OK  A9 exit=1 pins point release review at the DeepSeek assessment record (C-05)
+     REFUSED no review record at claims/reviews/RLT-TI-ASSESS-001.json
+OK  A7 exit=0 control: fixture review bound to current digests, fixtures allowed (B-01)
+     Release acceptance passed: review RLT-TI-REVIEW-PROBE by PROBE-FIXTURE reviewer (probe fixture, 2026-11-27) binds 38 artifacts at their current digests
+Probes: 36/36 produced the intended outcome
+
+TECHNICAL VERIFICATION PASSED (independent review: pending)
+technical verification exit=0 seconds=1974
+$ python3 scripts/check_release.py   (release acceptance gate alone)
+REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately recorded independent review
+Release acceptance refused (1 reason(s)); technical verification is reported separately by scripts/verify-audit.sh
+release gate exit=1
+# finished 2026-11-27T17:02:57Z
+RUN EXIT=0

@@ -85,11 +85,47 @@ Unchanged: the RLT kernel, `rlt-diy`, the deployed website, measurement infrastr
 
 ## 4. Technical verification
 
-CLEAN_RUN
+Clean checkout on 2026-11-27, 16:27–17:03 UTC, in a new directory from GitHub, with both original PDFs supplied locally. Log: `evidence/RLT-TI-001d-clean-run.txt`; probes: `evidence/RLT-TI-001d-probes.json`.
+
+```sh
+git clone --branch rlt-ti-001a https://github.com/thinkthoughts/rlt-ti     # HEAD 7e85991fffd4e9bf920b619f613010a2999f9190
+git clone https://github.com/thinkthoughts/rlt && git -C rlt checkout 0ecc148e80b8f3f5086d25fabc297ffc228346f4
+cp <locally supplied originals> rlt-ti/sources/                             # git status clean; 0 tracked PDFs
+cd rlt-ti && lake exe cache get
+bash scripts/verify-audit.sh ../rlt                                         # exit 0, 1,974 s
+python3 scripts/check_release.py                                            # exit 1 (review pending)
+```
+
+Lean 4.34.1, Mathlib `d13f23b`, Python 3.13.18, rustc 1.97.0. As in earlier runs, the Mathlib build files were unpacked from the session's local Mathlib cache; the project and its `.lake` were new.
+
+| Step | Gate | Result |
+|---|---|---|
+| 1 | sources (`--require-local`) | both originals PASS (size, SHA-256); no tracked PDF or original |
+| 2 | manifest | 9 packages at manifest revisions; Lean 4.34.1 |
+| 3 | baseline `verify-lean.sh` (unchanged) | 10 theorems, axiom policy passed |
+| 4 | audit axiom reports | 17 theorems passed |
+| 5 | `lake build TIAudit` | completed |
+| 6 | Lean gate | 5 registered sources; **65 theorems, 7 definitions**; statements and recorded types match pins; review pending |
+| 7 | RLT certificates at `0ecc148` | 4 ACCEPT; mirrors freshly elaborated, structurally equal; ℕ mirrors and ℝ readings confirmed; tampered copies REJECT |
+| 8 | finite checks, tests | 8 obligations; 5 tests OK |
+| 9 | optimized-mode probe | intended guard failure |
+| 10 | register | 16 obligations; Lean 15/16; RLT 4/16; finite 8/16; physical 0/16 |
+| 11 | release-acceptance state | refuses while review pending (intended) |
+| 12 | adversarial probes | **36/36** intended outcomes (A8, A9 new) |
+
+Final line: `TECHNICAL VERIFICATION PASSED (independent review: pending)`. The commit recording this evidence changes only `evidence/` and this document (`git diff --stat 7e85991 HEAD`).
 
 ## 5. Release acceptance
 
-RELEASE
+Clean checkout at `7e85991`, after technical verification:
+
+```text
+$ python3 scripts/check_release.py
+REFUSED independent review is 'pending': release acceptance requires review_status 'approved' and a separately recorded independent review
+release gate exit=1
+```
+
+Release acceptance remains **pending** until an independent reviewer approves the final reviewed artifact set. Probes A8 and A9 show that the qualified DeepSeek assessment cannot stand in for that approval.
 
 ## 6. Counts
 
