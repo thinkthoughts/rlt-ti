@@ -1,0 +1,732 @@
+{
+ "description": "Approved Lean statement pins for rlt-ti. Acceptance artifact: scripts/lean_gate.py --check compares every declaration in lean/*.lean against these entries and never writes this file. Changes are made by hand after review of .lake/candidate-statements.json.",
+ "generated_with": "Lean 4.34.1 (5045d0056413), Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "review_status": "pending independent acceptance review (RLT-TI-001b)",
+ "approved_by": "proposed by RLT-TI-001b resolution; independent reviewer to confirm",
+ "classes": {
+  "universal_theorem": "quantified or conditional proposition proved for all admissible inputs",
+  "algebraic_identity": "ring/field identity; value lies in the invariant it records",
+  "closed_numeral_fact": "statement about specific numerals",
+  "counterexample": "witness that a stated inference fails in a mathematical model",
+  "definedness_hazard": "shows an undefined quantity receiving a value in Lean",
+  "definition": "definition; body hash pinned",
+  "certificate_mirror": "Lean statement of an RLT certificate goal or its real-valued reading"
+ },
+ "statuses": {
+  "current": "in force",
+  "superseded": "retained baseline record; superseded_by names the replacement for the obligation",
+  "vacuous": "retained baseline record proved equivalent to True"
+ },
+ "declarations": {
+  "RLT.TI.Audit.average_bounds": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ {ι : Type u_1} (s : Finset ι), s.Nonempty → ∀ (f : ι → ℝ), (∀ i ∈ s, 0 ≤ f i) → (∀ i ∈ s, f i ≤ 1) → 0 ≤ (∑ i ∈ s, f i) / ↑s.card ∧ (∑ i ∈ s, f i) / ↑s.card ≤ 1",
+   "type_expr_sha256": "9ecec2d90ac502c14dd7807e549833b90d4aee05e3742c9caa07e812b863d1c3",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-11"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Audit.divergence_decreases": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "|0 - Real.exp (-1)| < |0 - Real.exp (-0)|",
+   "type_expr_sha256": "192a872df46843e0338ef095a94c844c50a65b4ab97abf8259fbcb53e89cf203",
+   "class": "counterexample",
+   "obligations": [
+    "TI-07"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Audit.full_sync_of_pos_weights": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (a b c x y z : ℝ), 0 < a → 0 < b → 0 < c → a + b + c = 1 → x ≤ 1 → y ≤ 1 → z ≤ 1 → a * x + b * y + c * z = 1 → x = 1 ∧ y = 1 ∧ z = 1",
+   "type_expr_sha256": "5554108ba51639a4cf8dc751e99ea3d34673b75cb40f60589f65fa626b10e19e",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-02"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Audit.heart_locked_current_nonidentifiable": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (β k α g Bamb : ℝ) (c : ℝ → ℝ) (t : ℝ), β * c t + k * (α * c t) + Bamb = (β + g * α) * c t + (k - g) * (α * c t) + Bamb",
+   "type_expr_sha256": "1ea8880038087f04e60456591dddb55bb0baad080c2797085852205115e9d33c",
+   "class": "algebraic_identity",
+   "obligations": [
+    "TI-13",
+    "TI-15"
+   ],
+   "status": "current",
+   "note": "Identity serving as non-identifiability witness."
+  },
+  "RLT.TI.Audit.interference_error_bound": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (h b u v e1 e2 ε : ℝ), v - u ≠ 0 → |e1| ≤ ε → |e2| ≤ ε → |(h + b * v + e2 - (h + b * u + e1)) / (v - u) - b| ≤ 2 * ε / |v - u|",
+   "type_expr_sha256": "f23ebc842d38e2b8dfa1a59787ae2e7712958d80da958a8928edfcc3b2dc5ed0",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-14"
+   ],
+   "status": "current",
+   "note": "Exact inputs and invariant h, b assumed."
+  },
+  "RLT.TI.Audit.margin_not_viability_is_trivial": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "(∃ s c amplitude, s = 1 ∧ 0 < s - c ∧ ¬amplitude ≤ 1) ↔ True",
+   "type_expr_sha256": "163d8b4c1ec28bb9c6a0796dd0271105b6195839ed18c0f7bf6192d9a174a751",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-05"
+   ],
+   "status": "current",
+   "note": "Shows the baseline statement is vacuous."
+  },
+  "RLT.TI.Audit.margin_vacuous_below_range": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (s c : ℝ), 0 ≤ s → c < 0 → 0 < s - c",
+   "type_expr_sha256": "34b770fa5524f232afce8355b30b1a0123093414f291b2ff26f6565c08b98384",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-04"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Audit.msc_single_segment_is_one": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (X Y : ℂ), X ≠ 0 → Y ≠ 0 → ‖X * (starRingEnd ℂ) Y‖ ^ 2 / (‖X‖ ^ 2 * ‖Y‖ ^ 2) = 1",
+   "type_expr_sha256": "184e75c48782a31d1f2668ce5b1d10bc24f9723f3b8c7dddd77e25b4a1616225",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "Degenerate single-segment coherence."
+  },
+  "RLT.TI.Audit.passive_nonidentifiable": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (H I g : ℝ), H + I = H + g + (I - g)",
+   "type_expr_sha256": "450adcba94db8c3056cc1fa12b0a68d9bc316a08879fb24b4f888741a0fc7528",
+   "class": "algebraic_identity",
+   "obligations": [
+    "TI-13",
+    "TI-15"
+   ],
+   "status": "current",
+   "note": "Identity serving as non-identifiability witness."
+  },
+  "RLT.TI.Audit.plvDisc": {
+   "file": "lean/Audit.lean",
+   "kind": "def",
+   "type": "{n : ℕ} → (Fin n → ℝ) → ℝ",
+   "type_expr_sha256": "09c7382dee6e3c1de6297f20fa58aab34433dd90e4691c76eec784b111268de5",
+   "value_expr_sha256": "8692bed854ec5bc5b96f6242775037879422699240d9af95616968bbb6e75022",
+   "class": "definition",
+   "obligations": [
+    "TI-01"
+   ],
+   "status": "current",
+   "note": "Sampled PLV."
+  },
+  "RLT.TI.Audit.plvDisc_bounds": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : Fin n → ℝ), 0 ≤ RLT.TI.Audit.plvDisc δ ∧ RLT.TI.Audit.plvDisc δ ≤ 1",
+   "type_expr_sha256": "fce18fc32d4dfbeab329756779c0410ceb8741355885dc5c5100a18faa7a4ab0",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-01"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Audit.plvDisc_offset_invariant": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ} (δ : Fin n → ℝ) (c : ℝ), (RLT.TI.Audit.plvDisc fun k => δ k + c) = RLT.TI.Audit.plvDisc δ",
+   "type_expr_sha256": "de3b8d1b48543f44e7b32bc205d2d1d6bc741c3f96adf4eebef0bac8accfe613",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-08"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Audit.plv_junk_zero": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (φ : ℝ → ℝ) {a b : ℝ}, ¬IntervalIntegrable (fun τ => Complex.exp (↑(φ τ) * Complex.I)) MeasureTheory.volume a b → ∫ (τ : ℝ) in a..b, Complex.exp (↑(φ τ) * Complex.I) = 0",
+   "type_expr_sha256": "d6cb17863059ae6bc8a6200a9e3fc5eb6c93206fa3675f0ee604f6d81889b0b3",
+   "class": "definedness_hazard",
+   "obligations": [
+    "TI-10"
+   ],
+   "status": "current",
+   "note": "Undefined quantity evaluates to 0; superseded in use by RLT.TI.Resolution.plvWindowOpt."
+  },
+  "RLT.TI.Audit.plv_window_le_one": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (φ : ℝ → ℝ) {T t : ℝ}, 0 < T → ‖1 / ↑T * ∫ (τ : ℝ) in t - T..t, Complex.exp (↑(φ τ) * Complex.I)‖ ≤ 1",
+   "type_expr_sha256": "7f010a97fd579de2c6f21d6ab650cf17e600392fbcc7468eec15422abb269daa",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-01",
+    "TI-10"
+   ],
+   "status": "current",
+   "note": "Holds for every phase function because non-integrable integrals evaluate to 0; read with plvWindowOpt."
+  },
+  "RLT.TI.Audit.snet_single_system_is_zero": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ (C : ℝ), 2 / (1 * (1 - 1)) * C = 0",
+   "type_expr_sha256": "6d736f16b936ef1121b42975389813f54be0439f18b38f29e40f838a04607d07",
+   "class": "definedness_hazard",
+   "obligations": [
+    "TI-10",
+    "TI-11"
+   ],
+   "status": "current",
+   "note": "Undefined normalizer evaluates to 0; use RLT.TI.Resolution.snetOpt."
+  },
+  "RLT.TI.Audit.sync_margin_positive_outside_safe_set": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (θ : Fin n → ℝ) (wHM wHE wME : ℝ), wHM + wHE + wME = 1 → have p := RLT.TI.Audit.plvDisc fun k => θ k - θ k; have S := wHM * p + wHE * p + wME * p; have amplitude := 2; 0 < S - 1 / 2 ∧ ¬amplitude ≤ 1",
+   "type_expr_sha256": "9ba6ac6cd8b97e49532b2ce8ad9562ffda69dad1e410514f63c57d9f930bef27",
+   "class": "counterexample",
+   "obligations": [
+    "TI-05"
+   ],
+   "status": "current",
+   "note": "Model-connected counterexample."
+  },
+  "RLT.TI.Audit.uncoupled_full_lock": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (ω a b : ℝ) (t : Fin n → ℝ), (RLT.TI.Audit.plvDisc fun k => ω * t k + a - (ω * t k + b)) = 1",
+   "type_expr_sha256": "2e812b9c88b46846f8e0faea8c656d085dd59112394671a78848643c2115f1f9",
+   "class": "counterexample",
+   "obligations": [
+    "TI-03"
+   ],
+   "status": "current",
+   "note": "Universal statement serving as counterexample: full lock without coupling."
+  },
+  "RLT.TI.Audit.zero_weight_masks": {
+   "file": "lean/Audit.lean",
+   "kind": "theorem",
+   "type": "1 / 2 * 1 + 1 / 2 * 1 + 0 * 0 = 1",
+   "type_expr_sha256": "c4ebd3894def31adf77a735a307dcd6875da311b45f0864138c9e1e2bb91274b",
+   "class": "closed_numeral_fact",
+   "obligations": [
+    "TI-02"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.attribution_identifiable_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {R : Type u_1} {V : Type u_2} {W : Type u_3} [inst : CommRing R] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module R V] [inst_3 : AddCommGroup W] [inst_4 : _root_.Module R W] (A : V →ₗ[R] W), (∀ (s s' : V), A s = A s' → s = s') ↔ A.ker = ⊥",
+   "type_expr_sha256": "40642ecfab1afe265b3e49146c090670cf1d628146a4c1854291b54f3d6e1b04",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-15"
+   ],
+   "status": "current",
+   "note": "Linear observation model assumed."
+  },
+  "RLT.TI.Resolution.cert_TI02_nat": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "1 * 1 + 1 * 1 + 0 * 0 = 2",
+   "type_expr_sha256": "ee11d56e5ce907565726acb5626ecf8c41f9fac7a3b5895da2cbc9fd3f9aad93",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-02"
+   ],
+   "status": "current",
+   "note": "Statement checked independently by RLT certificate; see rlt/certificates.json."
+  },
+  "RLT.TI.Resolution.cert_TI02_real": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "↑(1 * 1 + 1 * 1 + 0 * 0) / 2 = 1 / 2 * 1 + 1 / 2 * 1 + 0 * 0 ∧ 1 / 2 * 1 + 1 / 2 * 1 + 0 * 0 = 1",
+   "type_expr_sha256": "f43f7705d76efb3b29e3b31d5c80390bffe261f027681cf35bfaf1a57e3dad6a",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-02"
+   ],
+   "status": "current",
+   "note": "Real-valued reading of the certificate instance."
+  },
+  "RLT.TI.Resolution.cert_TI09_nat": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "1 * 10 + 1 * 30 = 20 * (1 + 1) ∧ 20 ≠ 10 ∧ 20 ≠ 30",
+   "type_expr_sha256": "22281d837c5e86b0b89c5d714f2050361a0640ae3ef6d3291282fb3ff54189c0",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-09"
+   ],
+   "status": "current",
+   "note": "Statement checked independently by RLT certificate; see rlt/certificates.json."
+  },
+  "RLT.TI.Resolution.cert_TI09_real": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "(1 * 10 + 1 * 30) / (1 + 1) = 20 ∧ 20 ≠ 10 ∧ 20 ≠ 30",
+   "type_expr_sha256": "c02079f1cbcf37a963c1cb8e82dc70667d06f50b620ff344edb763257388a2c3",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-09"
+   ],
+   "status": "current",
+   "note": "Real-valued reading of the certificate instance."
+  },
+  "RLT.TI.Resolution.cert_TI12_nat": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "3 < 5 ∧ 3 < 7",
+   "type_expr_sha256": "3bedb78903ae5dde51067ab737679909fd95ef64086b02f53fbc114888cb9264",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-12"
+   ],
+   "status": "current",
+   "note": "Statement checked independently by RLT certificate; see rlt/certificates.json."
+  },
+  "RLT.TI.Resolution.cert_TI12_real": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "0 < min 7 5 - 3",
+   "type_expr_sha256": "4d4da16e6fc7632a7a14e87d9f6ccff11e7bc724cbfc13c0781d0fd0aa6a1ab9",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-12"
+   ],
+   "status": "current",
+   "note": "Real-valued reading of the certificate instance."
+  },
+  "RLT.TI.Resolution.cert_TI13_nat": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (h : ℕ), h + 2 * 4 = h + 2 * 1 + 2 * 3",
+   "type_expr_sha256": "4c6ba1142c6f9506d71521a0867161e15ffbc79853adc1922510e25c9d4c6d38",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-13"
+   ],
+   "status": "current",
+   "note": "Statement checked independently by RLT certificate; see rlt/certificates.json."
+  },
+  "RLT.TI.Resolution.cert_TI13_real": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (h : ℝ), (h + 2 * 4 - (h + 2 * 1)) / (4 - 1) = 2",
+   "type_expr_sha256": "dbf7dfc8fac47117cf333ed129968ad14586c8c817ae9473a7e006bb62f4acc1",
+   "class": "certificate_mirror",
+   "obligations": [
+    "TI-13"
+   ],
+   "status": "current",
+   "note": "Real-valued reading of the certificate instance."
+  },
+  "RLT.TI.Resolution.excitation_design_identifies": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (β k b β' k' b' : ℝ), β * 0 + k * 0 + b = β' * 0 + k' * 0 + b' → β * 0 + k * 1 + b = β' * 0 + k' * 1 + b' → β * 1 + k * 0 + b = β' * 1 + k' * 0 + b' → β = β' ∧ k = k' ∧ b = b'",
+   "type_expr_sha256": "e0136f616b1eb9cc03656659b29c2de22acd8ec0228417ce17db58b972a0cae8",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13"
+   ],
+   "status": "current",
+   "note": "Sample design (c,I) in {(0,0),(0,1),(1,0)}; physical availability is an assumption."
+  },
+  "RLT.TI.Resolution.excitation_two_currents_identify_k": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (β k b k' c I₁ I₂ : ℝ), I₁ ≠ I₂ → β * c + k * I₁ + b = β * c + k' * I₁ + b → β * c + k * I₂ + b = β * c + k' * I₂ + b → k = k'",
+   "type_expr_sha256": "787262d22b97b787fb6fe65c94916c3a53ce0fcc00c98db8861c91d2ea808118",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13"
+   ],
+   "status": "current",
+   "note": "Invariant beta and b assumed."
+  },
+  "RLT.TI.Resolution.harmonic_lock": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {N : ℕ}, 0 < N → ∀ (p q ω₁ ω₂ a b : ℝ), p * ω₁ = q * ω₂ → ∀ (t : Fin N → ℝ), (RLT.TI.Resolution.plv fun k => p * (ω₁ * t k + a) - q * (ω₂ * t k + b)) = 1",
+   "type_expr_sha256": "bd9a2793d2c0a54cdad1caec18152b0bdfa3b3933d25366bf2c6fe192fb84919",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.leadTimeOpt": {
+   "file": "lean/Resolution.lean",
+   "kind": "def",
+   "type": "Option ℝ → Option ℝ → Option ℝ",
+   "type_expr_sha256": "3a6b1427b2367a0912e5e4065214d9fe7602b02e4f2656ce59d8c6366737ed84",
+   "value_expr_sha256": "0147e6cfb7a814567b67bf257447b61ed9251ee2d30f42fba2659abc26bbc443",
+   "class": "definition",
+   "obligations": [
+    "TI-12"
+   ],
+   "status": "current",
+   "note": "November L = t_event - t_alert; none when either is absent."
+  },
+  "RLT.TI.Resolution.leadTimeOpt_none_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (tEvent tAlert : Option ℝ), RLT.TI.Resolution.leadTimeOpt tEvent tAlert = none ↔ tEvent = none ∨ tAlert = none",
+   "type_expr_sha256": "b406acd3eadc93ef5ec5d65ed9d8beeffbb085d87fd136cd8a30303426828559",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-12"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.leadTimeOpt_pos_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (e a : ℝ), (∃ L, RLT.TI.Resolution.leadTimeOpt (some e) (some a) = some L ∧ 0 < L) ↔ a < e",
+   "type_expr_sha256": "127c1c5d42c522299c08da54e3052d88d02aaff7afccce5977760e28fbabbdd5",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-12"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.mixed_channel_self_lock": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (θH θA : Fin n → ℝ) (w : ℝ), w = 0 → have z := fun k => Complex.exp (↑(θH k) * Complex.I) + ↑w * Complex.exp (↑(θA k) * Complex.I); ‖1 / ↑n * ∑ k, z k / ↑‖z k‖ * (starRingEnd ℂ) (Complex.exp (↑(θH k) * Complex.I))‖ = 1",
+   "type_expr_sha256": "7a01ffe93c5ca3ee3d245e17bfccc1e6e16418803545a3fc750eeaafc869c4e5",
+   "class": "counterexample",
+   "obligations": [
+    "TI-15"
+   ],
+   "status": "current",
+   "note": "Sensor role does not fix source identity."
+  },
+  "RLT.TI.Resolution.plv": {
+   "file": "lean/Resolution.lean",
+   "kind": "def",
+   "type": "{n : ℕ} → (Fin n → ℝ) → ℝ",
+   "type_expr_sha256": "09c7382dee6e3c1de6297f20fa58aab34433dd90e4691c76eec784b111268de5",
+   "value_expr_sha256": "8692bed854ec5bc5b96f6242775037879422699240d9af95616968bbb6e75022",
+   "class": "definition",
+   "obligations": [
+    "TI-01",
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "Local copy of Audit.plvDisc."
+  },
+  "RLT.TI.Resolution.plvOpt": {
+   "file": "lean/Resolution.lean",
+   "kind": "def",
+   "type": "(n : ℕ) → (Fin n → ℝ) → Option ℝ",
+   "type_expr_sha256": "eb89acd37972dc2f205f29a233536029eb5ac68b92cc36cf8518264cfb61ee35",
+   "value_expr_sha256": "1538e587559c7b114254f7e3d0d08aa8900e24675dd59dad548a219a42c86eb5",
+   "class": "definition",
+   "obligations": [
+    "TI-10"
+   ],
+   "status": "current",
+   "note": "none for an empty window."
+  },
+  "RLT.TI.Resolution.plvOpt_bounds": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ} (δ : Fin n → ℝ) {v : ℝ}, RLT.TI.Resolution.plvOpt n δ = some v → 0 ≤ v ∧ v ≤ 1",
+   "type_expr_sha256": "2dfdfb5c46bea3fdecd7c22e34d7594f4209bc97a60aee8d486dd63e1fcf4987",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-01",
+    "TI-10"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.plvOpt_none_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (n : ℕ) (δ : Fin n → ℝ), RLT.TI.Resolution.plvOpt n δ = none ↔ n = 0",
+   "type_expr_sha256": "70c91acfe2a0fd08069af89c5922e4eca94d527069744295e7fa2c19bb6778e1",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-10"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.plvWindowOpt": {
+   "file": "lean/Resolution.lean",
+   "kind": "def",
+   "type": "(ℝ → ℝ) → ℝ → ℝ → Option ℝ",
+   "type_expr_sha256": "8f736eb44604b16434302781457074bf43e44c4a85745945f1d47da0f162b498",
+   "value_expr_sha256": "082d11f05a6f73a1a2ce6beadbdaf41d73e20a1febd7445300fcf2eed8d5bbaa",
+   "class": "definition",
+   "obligations": [
+    "TI-10"
+   ],
+   "status": "current",
+   "note": "none unless T > 0 and the phasor is interval-integrable."
+  },
+  "RLT.TI.Resolution.plvWindowOpt_isSome_of_continuous": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {φ : ℝ → ℝ}, Continuous φ → ∀ {T : ℝ}, 0 < T → ∀ (t : ℝ), (RLT.TI.Resolution.plvWindowOpt φ T t).isSome = true",
+   "type_expr_sha256": "94912e778daf1b39bfc53701b9499e53306a2710b9adf823957a53583727d003",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-10"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.plvWindowOpt_none_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (φ : ℝ → ℝ) (T t : ℝ), RLT.TI.Resolution.plvWindowOpt φ T t = none ↔ ¬(0 < T ∧ IntervalIntegrable (fun τ => Complex.exp (↑(φ τ) * Complex.I)) MeasureTheory.volume (t - T) t)",
+   "type_expr_sha256": "0ed6d3c02571179d5e09eb07a0879cf058a9056e95f90d6569a762bb113113f4",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-10"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.plv_linear_mismatch": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 → ‖1 / ↑n * ∑ k ∈ Finset.range n, Complex.exp (↑(↑k * δ) * Complex.I)‖ = ‖Complex.exp (↑δ * Complex.I) ^ n - 1‖ / (↑n * ‖Complex.exp (↑δ * Complex.I) - 1‖)",
+   "type_expr_sha256": "214b55f84fed62f432540ebed283b3fc187cfd5cd1fbf9b5847acb14186a9b39",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "Exact sampled 1:1 PLV under constant mismatch."
+  },
+  "RLT.TI.Resolution.plv_linear_mismatch_le": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 → ‖1 / ↑n * ∑ k ∈ Finset.range n, Complex.exp (↑(↑k * δ) * Complex.I)‖ ≤ 2 / (↑n * ‖Complex.exp (↑δ * Complex.I) - 1‖)",
+   "type_expr_sha256": "5bd2ad8107712740b2b798f0a5876de72590f2f575be14b9d535ac98851c5be1",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current",
+   "note": "Decay as 1/n with window length."
+  },
+  "RLT.TI.Resolution.plv_linear_mismatch_whole_cycles": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {n : ℕ}, 0 < n → ∀ (δ : ℝ), Complex.exp (↑δ * Complex.I) ≠ 1 → Complex.exp (↑δ * Complex.I) ^ n = 1 → ‖1 / ↑n * ∑ k ∈ Finset.range n, Complex.exp (↑(↑k * δ) * Complex.I)‖ = 0",
+   "type_expr_sha256": "c68dea5febca96931649a8f1c97758cf241e522eb8a4a2f52f21ab70ba3e6ba3",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-16"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.rank_deficient_nonidentifiable": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {R : Type u_1} {V : Type u_2} {W : Type u_3} [inst : CommRing R] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module R V] [inst_3 : AddCommGroup W] [inst_4 : _root_.Module R W] (A : V →ₗ[R] W) {g : V}, g ∈ A.ker → g ≠ 0 → ∀ (s : V), A s = A (s + g) ∧ s ≠ s + g",
+   "type_expr_sha256": "0a54b115ba8d6ccc488f7f8ec2b1d9ea2de1e5b079ece058b8cb64a53d3c35e5",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-15"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.reference_resolves_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {R : Type u_1} {V : Type u_2} {W : Type u_3} {U : Type u_4} [inst : CommRing R] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module R V] [inst_3 : AddCommGroup W] [inst_4 : _root_.Module R W] [inst_5 : AddCommGroup U] [inst_6 : _root_.Module R U] (A : V →ₗ[R] W) (B : V →ₗ[R] U), Function.Injective ⇑(A.prod B) ↔ A.ker ⊓ B.ker = ⊥",
+   "type_expr_sha256": "11b0481bf438f7201e5ff418f2ada6f6a6a60c583429d84174d2b438de80a9aa",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-15"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.reference_separates": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ {R : Type u_1} {V : Type u_2} {W : Type u_3} {U : Type u_4} [inst : CommRing R] [inst_1 : AddCommGroup V] [inst_2 : _root_.Module R V] [inst_3 : AddCommGroup W] [inst_4 : _root_.Module R W] [inst_5 : AddCommGroup U] [inst_6 : _root_.Module R U] (A : V →ₗ[R] W) (B : V →ₗ[R] U) {g : V}, B g ≠ 0 → ∀ (s : V), (A.prod B) s ≠ (A.prod B) (s + g)",
+   "type_expr_sha256": "e0b3df415d973df54f0957c5b7bc6ca5055dcbe1a1006862de727dd7b7d73c88",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13",
+    "TI-15"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.Resolution.snetOpt": {
+   "file": "lean/Resolution.lean",
+   "kind": "def",
+   "type": "ℕ → (ℕ → ℕ → ℝ) → Option ℝ",
+   "type_expr_sha256": "b97e6d3a71b3b4f232843fb4f93b4ea5a93bd96d30bba147cb499994c4c95ddd",
+   "value_expr_sha256": "f37086e14848ce29729b2aabf60c353e319d662d8c168eedc07e406ac5b9ffae",
+   "class": "definition",
+   "obligations": [
+    "TI-10",
+    "TI-11"
+   ],
+   "status": "current",
+   "note": "none for N < 2."
+  },
+  "RLT.TI.Resolution.snetOpt_none_iff": {
+   "file": "lean/Resolution.lean",
+   "kind": "theorem",
+   "type": "∀ (N : ℕ) (C : ℕ → ℕ → ℝ), RLT.TI.Resolution.snetOpt N C = none ↔ N < 2",
+   "type_expr_sha256": "f7d2ce62f9854f23151ab8f9c698352bf58fc7c6b5efd1adfcd1ee4a1edf8596",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-10",
+    "TI-11"
+   ],
+   "status": "current"
+  },
+  "RLT.TI.centroid_not_peak": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "(10 + 30) / 2 = 20 ∧ 20 ≠ 10 ∧ 20 ≠ 30",
+   "type_expr_sha256": "5078fc6b41e2794f3544d98c73e7630b26993c5ac7427886b803723c73de8082",
+   "class": "closed_numeral_fact",
+   "obligations": [
+    "TI-09"
+   ],
+   "status": "current",
+   "note": "Discrete numeral counterexample."
+  },
+  "RLT.TI.constant_phase_difference": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "∀ (w t a b : ℝ), w * t + a - (w * t + b) = a - b",
+   "type_expr_sha256": "f5bb716ebb22b465c80897bbb1d39bc60de4f187a58ed34d3a8a8471b395e7d3",
+   "class": "algebraic_identity",
+   "obligations": [
+    "TI-03"
+   ],
+   "status": "superseded",
+   "superseded_by": "RLT.TI.Audit.uncoupled_full_lock",
+   "note": "Ring identity without PLV; superseded for TI-03 by uncoupled_full_lock."
+  },
+  "RLT.TI.convex_bound": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "∀ (a b c x y z : ℝ), 0 ≤ a → 0 ≤ b → 0 ≤ c → a + b + c = 1 → 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → 0 ≤ z → z ≤ 1 → 0 ≤ a * x + b * y + c * z ∧ a * x + b * y + c * z ≤ 1",
+   "type_expr_sha256": "58393958508e12da336ea9c15fa676d3941b3bd49bb7083ba72121917b7fc446",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-02"
+   ],
+   "status": "current",
+   "note": "Conditional bound; nonnegative weights and pair values in [0,1] are premises added during formalization."
+  },
+  "RLT.TI.interference_error_scaled": {
+   "file": "lean/Extensions.lean",
+   "kind": "theorem",
+   "type": "∀ (h b u v e1 e2 : ℝ), v - u ≠ 0 → ((h + b * v + e2 - (h + b * u + e1)) / (v - u) - b) * (v - u) = e2 - e1",
+   "type_expr_sha256": "13b5ec760cbe28f4b3fbca4b6df31c7794b41bc7d0bb49f6c322ba1933085bda",
+   "class": "algebraic_identity",
+   "obligations": [
+    "TI-14"
+   ],
+   "status": "superseded",
+   "superseded_by": "RLT.TI.Audit.interference_error_bound",
+   "note": "Scaled identity; superseded for TI-14 by the full bound."
+  },
+  "RLT.TI.interference_unique": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "∀ (h b u v : ℝ), v - u ≠ 0 → (h + b * v - (h + b * u)) / (v - u) = b",
+   "type_expr_sha256": "b7670f593cf6c7854ffd7c6d4f7c4eb28c79c370929a45410a025fb6744ac9d2",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-13"
+   ],
+   "status": "current",
+   "note": "Noise-free two-condition identification; invariance of h and b is an assumption."
+  },
+  "RLT.TI.lead_time_positive": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "∀ (failure baseline sync : ℝ), 0 < min failure baseline - sync ↔ sync < failure ∧ sync < baseline",
+   "type_expr_sha256": "4cdcabe333a3c95c5506bfc6ba6529cbba4d772c85e7c2c36d1adc0d2259cd59",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-12"
+   ],
+   "status": "current",
+   "note": "April definition, finite real crossing times only."
+  },
+  "RLT.TI.margin_not_viability": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "∃ s c amplitude, s = 1 ∧ 0 < s - c ∧ ¬amplitude ≤ 1",
+   "type_expr_sha256": "4eb4251b626069b7c3217fbc2038fd98c60e482fabfcab5378236e30664d7c39",
+   "class": "counterexample",
+   "obligations": [
+    "TI-05"
+   ],
+   "status": "vacuous",
+   "superseded_by": "RLT.TI.Audit.sync_margin_positive_outside_safe_set",
+   "note": "VACUOUS: equivalent to True (Audit.margin_not_viability_is_trivial). Retained as baseline record."
+  },
+  "RLT.TI.margin_positive": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "∀ (s c : ℝ), 0 < s - c ↔ c < s",
+   "type_expr_sha256": "bddf3df767701345e53467aa5a5b44ca6fec38ceacd78178409a15cf8c8caa8d",
+   "class": "universal_theorem",
+   "obligations": [
+    "TI-04"
+   ],
+   "status": "current",
+   "note": "Algebraic equivalence 0 < s - c iff c < s."
+  },
+  "RLT.TI.relative_phase_error": {
+   "file": "lean/Extensions.lean",
+   "kind": "theorem",
+   "type": "∀ (w t a b d1 d2 : ℝ), w * (t + d1) + a - (w * (t + d2) + b) - (w * t + a - (w * t + b)) = w * (d1 - d2)",
+   "type_expr_sha256": "b36a60506336410f8e6460194648a4c6a6120518892999aea7be306d08fe426c",
+   "class": "algebraic_identity",
+   "obligations": [
+    "TI-08"
+   ],
+   "status": "current",
+   "note": "Identity for timing offsets at a common rate."
+  },
+  "RLT.TI.signed_weight_counterexample": {
+   "file": "lean/TI.lean",
+   "kind": "theorem",
+   "type": "2 + -1 + 0 = 1 ∧ 1 < 2 * 1 + -1 * 0 + 0 * 0",
+   "type_expr_sha256": "94315add036542fbfe3bb6bfe12d2dcf39f4bf5206ab9e6c7aa2333fb0a6e1ff",
+   "class": "counterexample",
+   "obligations": [
+    "TI-02"
+   ],
+   "status": "current",
+   "note": "Arithmetic witness; PLV realizability shown only by the finite quarter-turn check."
+  }
+ }
+}

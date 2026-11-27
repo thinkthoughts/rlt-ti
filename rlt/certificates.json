@@ -1,0 +1,113 @@
+{
+ "description": "Registered RLT certificates for rlt-ti. scripts/check_rlt_certs.py fails closed unless every entry is checked by the RLT kernel at the pinned revision and matches its pinned identity, goal, axioms, verdict and Lean mirror.",
+ "rlt_repository": "https://github.com/thinkthoughts/rlt",
+ "rlt_revision": "0ecc148e80b8f3f5086d25fabc297ffc228346f4",
+ "rust_toolchain": "1.97.0",
+ "correspondence": "Each certificate proves its checked goal in every model of ROBINSON-Q. The Lean mirror states the same formula over ℕ (the standard model); scripts/check_rlt_certs.py checks the two formulas structurally equal (modulo ∧-bracketing and ¬(a = b) written as a ≠ b; for NAT-DEF the written goal is compared). The real-valued reading is a separate Lean theorem; the step from the ℕ instance to the real-valued TI quantity is a scaling stated in `reading` and reviewed by hand.",
+ "certificates": [
+  {
+   "proof_id": "TI001a.TI02.zero_weight_masking",
+   "obligation": "TI-02",
+   "certificate": "rlt/certificates/TI001a.TI02.zero_weight_masking.rlt",
+   "certificate_sha256": "2962829315bab90c8843c24a69327be1808a7151ca13536b70dcfe9f499b890f",
+   "goal_file": "rlt/goals/TI02.goal",
+   "goal_file_sha256": "ed71286d8298aa807bedcb35c79c6ce52e8e86ce8a062634c1efff4273ce81d3",
+   "convention": "NAT-LOGIC",
+   "mode": "unconditional",
+   "axiom_set": "ROBINSON-Q",
+   "axiom_set_sha256": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c",
+   "definitions_sha256": null,
+   "written_goal": "1 × 1 + 1 × 1 + 0 × 0 = 2",
+   "checked_goal": "((1 × 1) + (1 × 1)) + (0 × 0) = 2",
+   "axioms_used": [
+    "add_succ",
+    "add_zero",
+    "mul_succ",
+    "mul_zero"
+   ],
+   "expected_verdict": "ACCEPT",
+   "lean_mirror": "RLT.TI.Resolution.cert_TI02_nat",
+   "lean_real_reading": "RLT.TI.Resolution.cert_TI02_real",
+   "reading": "Weights (1/2,1/2,0) and pair values (1,1,0), scaled by 2: S = 1 with PLV_ME = 0 (zero-weight masking, A-05).",
+   "scope": "closed instance"
+  },
+  {
+   "proof_id": "TI001a.TI09.centroid_not_peak",
+   "obligation": "TI-09",
+   "certificate": "rlt/certificates/TI001a.TI09.centroid_not_peak.rlt",
+   "certificate_sha256": "ff7cb0f26d696c5bd478c990e9ceeb3102871bd4173b7a34805a0ea5ad0839f0",
+   "goal_file": "rlt/goals/TI09.goal",
+   "goal_file_sha256": "fae0ecd97720d0463a32dae90ef78e1acc122396b886ad7ecc605bd45f3bde4f",
+   "convention": "NAT-LOGIC",
+   "mode": "unconditional",
+   "axiom_set": "ROBINSON-Q",
+   "axiom_set_sha256": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c",
+   "definitions_sha256": null,
+   "written_goal": "1 × 10 + 1 × 30 = 20 × (1 + 1) ∧ ¬(20 = 10) ∧ ¬(20 = 30)",
+   "checked_goal": "((1 × 10) + (1 × 30) = 20 × (1 + 1) ∧ ¬(20 = 10)) ∧ ¬(20 = 30)",
+   "axioms_used": [
+    "add_succ",
+    "add_zero",
+    "mul_succ",
+    "mul_zero",
+    "q1_succ_inj",
+    "q2_zero_ne_succ"
+   ],
+   "expected_verdict": "ACCEPT",
+   "lean_mirror": "RLT.TI.Resolution.cert_TI09_nat",
+   "lean_real_reading": "RLT.TI.Resolution.cert_TI09_real",
+   "reading": "Unit masses at bins 10 and 30: first moment equals centroid 20 times total mass, and 20 carries no mass.",
+   "scope": "closed instance"
+  },
+  {
+   "proof_id": "TI001a.TI12.ordering_instance",
+   "obligation": "TI-12",
+   "certificate": "rlt/certificates/TI001a.TI12.ordering_instance.rlt",
+   "certificate_sha256": "bad7728926eeb1e2daf03b4c36c944edd9ef0ca79153dae874c8437207a1f52e",
+   "goal_file": "rlt/goals/TI12.goal",
+   "goal_file_sha256": "4bd189c3700422cc30d169aff4a61b28fa1fc8c99bc9cfcdaea82ccd767e0d6f",
+   "convention": "NAT-DEF",
+   "mode": "unconditional",
+   "axiom_set": "ROBINSON-Q",
+   "axiom_set_sha256": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c",
+   "definitions_sha256": "122e37fc627b136023a1a5ffac0344162ed77ae95312248a9f6a76c2b639ecda",
+   "written_goal": "3 < 5 ∧ 3 < 7",
+   "checked_goal": "(∃z. S(z) + 3 = 5) ∧ (∃z. S(z) + 3 = 7)",
+   "axioms_used": [
+    "add_succ",
+    "add_zero"
+   ],
+   "expected_verdict": "ACCEPT",
+   "lean_mirror": "RLT.TI.Resolution.cert_TI12_nat",
+   "lean_real_reading": "RLT.TI.Resolution.cert_TI12_real",
+   "reading": "April lead-time ordering with t_S = 3, t_base = 5, t_fail = 7; `<` expands to Robinson Q8 (∃z. S(z) + x = y).",
+   "scope": "closed instance"
+  },
+  {
+   "proof_id": "TI001a.TI13.intercept_cancels",
+   "obligation": "TI-13",
+   "certificate": "rlt/certificates/TI001a.TI13.intercept_cancels.rlt",
+   "certificate_sha256": "7abdec979e7f41abdcfde24974250de368d9addd52bb9ea7a7efbae418243666",
+   "goal_file": "rlt/goals/TI13.goal",
+   "goal_file_sha256": "51814345d15b42d233d5fc0935c92672508d3d65a65df140f71d6d6283155d67",
+   "convention": "NAT-LOGIC",
+   "mode": "unconditional",
+   "axiom_set": "ROBINSON-Q",
+   "axiom_set_sha256": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c",
+   "definitions_sha256": null,
+   "written_goal": "∀h. h + 2 × 4 = (h + 2 × 1) + 2 × 3",
+   "checked_goal": "∀h. h + (2 × 4) = (h + (2 × 1)) + (2 × 3)",
+   "axioms_used": [
+    "add_succ",
+    "add_zero",
+    "mul_succ",
+    "mul_zero"
+   ],
+   "expected_verdict": "ACCEPT",
+   "lean_mirror": "RLT.TI.Resolution.cert_TI13_nat",
+   "lean_real_reading": "RLT.TI.Resolution.cert_TI13_real",
+   "reading": "For every intercept h, Y(v) = Y(u) + b(v − u) with b = 2, u = 1, v = 4: the intercept cancels from the two-condition difference.",
+   "scope": "universal in h; specific b, u, v"
+  }
+ ]
+}

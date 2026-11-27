@@ -10,3 +10,9 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 [[lean_lib]]
 name = "TI"
 srcDir = "lean"
+
+# RLT-TI-001b (A-25): extension, audit and resolution modules as an importable library.
+[[lean_lib]]
+name = "TIAudit"
+srcDir = "lean"
+roots = ["Extensions", "Audit", "Resolution"]

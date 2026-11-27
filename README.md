@@ -1,20 +1,34 @@
 # rlt-ti
-Independent verification of Carina Nicolosi's True Intelligence architecture.
+Independent verification of Carina Nicolosi's True Intelligence (TI) architecture — the first proposed pilot of RLT-FRO's Develop It Yourself (DIY) methodology. Independent research and a proposed collaboration; the TI architecture is the author's.
 
-Milestone RLT-TI-001a — local bootstrap, pending independent review.
+Milestone: **RLT-TI-001b** — audit resolution on branch `rlt-ti-001a`, pending independent acceptance review.
 
-- [Research specification](docs/RLT-TI-001.md)
-- [Source manifest](sources/manifest.json)
-- [Obligation register](claims/obligations.json)
-- [Initial verification record](evidence/check-output.txt)
+- [Audit RLT-TI-001a](docs/RLT-TI-001a-AUDIT.md) · [Resolution RLT-TI-001b](docs/RLT-TI-001b-RESOLUTION.md)
+- [Research specification RLT-TI-001](docs/RLT-TI-001.md) · [Measurement specification RLT-TI-002a (draft)](docs/RLT-TI-002a-SPEC.md)
+- [Obligation register (16 obligations, six status axes)](claims/obligations.json)
+- [Approved Lean statement pins](claims/approved-statements.json) · [RLT certificate registry](rlt/certificates.json)
+- [Source manifests](sources/) · [DIY methodology proposals](docs/RLT-DIY-001-PROPOSALS.md)
 
-Requires Python 3.8+ (standard library only). From repository root:
+## Verified state
+
+| Evidence | Count | Gate |
+|---|---|---|
+| Lean theorems (Lean 4.34.1, Mathlib `d13f23b`) | 53 (10 baseline, 17 audit, 26 resolution) and 6 definitions; axioms ⊆ {propext, Classical.choice, Quot.sound} | `scripts/verify-lean.sh`, `scripts/lean_gate.py` |
+| RLT kernel certificates (rlt `0ecc148`) | 4 ℕ instances | `scripts/check_rlt_certs.py` |
+| Finite exact checks | 8 obligations | `check.py` |
+| Python regression tests | 5 | `tests/` |
+| Physical evidence | none | — |
+
+Every Lean statement is pinned and classified (universal theorem, algebraic identity, closed numeral fact, counterexample, definedness hazard, definition, certificate mirror; status current, superseded or vacuous). A finite check or a counterexample is evidence for the stated case only.
+
+## Reproduce
+
+Requires elan, Python 3.8+ (standard library), git, and Rust via rustup for RLT. Place the two original PDFs (see `sources/*.json`) in `sources/` locally; Git ignores every PDF and the source gate fails if one is tracked.
 
 ```sh
-python3 check.py
-python3 -m unittest discover -s tests -v
-# After obtaining the original PDF from SSRN:
-python3 check.py --source sources/ssrn-6636339.pdf
+lake exe cache get
+git clone https://github.com/thinkthoughts/rlt ../rlt && git -C ../rlt checkout 0ecc148e80b8f3f5086d25fabc297ffc228346f4
+bash scripts/verify-audit.sh ../rlt
 ```
 
-The PDF is intentionally excluded from tracking. No Lean or RLT kernel execution is claimed. [RLT](https://github.com/thinkthoughts/rlt) remains unchanged. Computational checks are finite reproductions, not general proofs. No physical or clinical validation is claimed.
+[RLT](https://github.com/thinkthoughts/rlt) remains unchanged. No physical, wearable or clinical validation is claimed.

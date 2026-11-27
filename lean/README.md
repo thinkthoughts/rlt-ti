@@ -1,7 +1,14 @@
-# Candidate Lean layer — not yet checked
+# Lean layer
 
-Run from a configured Mathlib project with a pinned Lean toolchain and Mathlib commit:
+| File | Library | Content |
+|---|---|---|
+| `TI.lean` | `TI` | 8 baseline theorems (RLT-TI-001) |
+| `Extensions.lean` | `TIAudit` | 2 baseline theorems |
+| `Audit.lean` | `TIAudit` | 17 audit theorems, 1 definition (RLT-TI-001a) |
+| `Resolution.lean` | `TIAudit` | 26 resolution theorems, 5 definitions (RLT-TI-001b) |
 
-    lake env lean /absolute/path/to/lean/TI.lean
+Toolchain: Lean 4.34.1; Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` (`lake-manifest.json`).
 
-Record the exact toolchain, Mathlib commit, command, output, exit code, and axiom reports before marking any obligation kernel-checked. No toolchain pin is guessed here; use the installed project's verified compatible pair and commit its lockfile. The file contains eight candidate statements; TI-03 and TI-05 are only algebraic/abstract subclaims, not full physical or continuous-time results. TI-01 remains pending. TI-09 is a discrete example only. TI-13 proves the coupling formula, not yet the full error bound. No RLT certificates are included. Do not merge before review.
+`scripts/verify-lean.sh` is the unchanged baseline acceptance script. `scripts/lean_gate.py --check` enumerates every declaration through Lean itself, rejects `axiom`/`opaque` declarations, names outside `RLT.TI`, and axioms beyond `propext`, `Classical.choice`, `Quot.sound`, and compares each statement (alpha-normalized expression hash) and each definition body with `claims/approved-statements.json`. Changing a statement requires a reviewed edit of that file.
+
+Baseline statements are retained unchanged. `margin_not_viability` is classified **vacuous** (proved equivalent to `True` in `Audit.lean`); `constant_phase_difference` and `interference_error_scaled` are **superseded** for their obligations. Each theorem is a statement about its mathematical model only.

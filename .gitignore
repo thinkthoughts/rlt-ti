@@ -15,5 +15,8 @@ sources/ssrn-6636339.pdf
 # macOS
 .DS_Store
 
-# RLT-TI-001a: all original source PDFs stay local (pending redistribution permission)
+# RLT-TI-001a/001b: original source PDFs stay local (redistribution permission not established).
+# Any PDF anywhere in the tree, any letter case. scripts/check_sources.py also fails on a tracked
+# PDF or on any tracked file carrying a registered original's digest.
+*.[pP][dD][fF]
 sources/*.pdf

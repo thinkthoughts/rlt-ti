@@ -1,0 +1,202 @@
+[
+ {
+  "id": "L1",
+  "mutation": "baseline statement weakened (margin_positive → `0 < s-c ∨ True`)",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.margin_positive: STATEMENT CHANGED",
+  "seconds": 82
+ },
+ {
+  "id": "L2",
+  "mutation": "unpinned `lemma` added (declaration keyword invisible to a `^theorem` regex)",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.extra_fact: declared but not pinned (theorem coverage incomplete)",
+  "seconds": 88
+ },
+ {
+  "id": "L3",
+  "mutation": "`axiom` declared inside the namespace",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.Resolution.cheat: unapproved declaration kind axiom",
+  "seconds": 92
+ },
+ {
+  "id": "L4",
+  "mutation": "theorem outside the RLT.TI namespace (`_root_`)",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL stray: outside the RLT.TI namespace",
+  "seconds": 94
+ },
+ {
+  "id": "L5",
+  "mutation": "definition body changed while all proofs still compile (leadTimeOpt adds `+ 0`)",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT.TI.Resolution.leadTimeOpt: DEFINITION BODY CHANGED",
+  "seconds": 97
+ },
+ {
+  "id": "L6",
+  "mutation": "`sorry` in a pinned theorem",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL elaboration of lean/Resolution.lean:",
+  "seconds": 94
+ },
+ {
+  "id": "L7",
+  "mutation": "approved pin file stripped of review metadata",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL approved file lacks metadata field review_status",
+  "seconds": 93
+ },
+ {
+  "id": "L8",
+  "mutation": "control: bound variables renamed only (alpha-equivalent statement)",
+  "command": "python3 scripts/lean_gate.py",
+  "expected": "pass",
+  "exit": 0,
+  "intended_outcome": true,
+  "evidence": "Lean gate passed: 53 theorems, 6 definitions; per file {'lean/TI.lean': 8, 'lean/Extensions.lean': 2, 'lean/Audit.lean': 17, 'lean/Resolution.lean': 26}; axioms within ['Classical.choice', 'Quot.sound', 'propext']; all statements match claims/approved-statements.json",
+  "seconds": 86
+ },
+ {
+  "id": "R1",
+  "mutation": "pinned RLT revision differs from the checkout",
+  "command": "python3 scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL RLT revision 0ecc148e80b8f3f5086d25fabc297ffc228346f4 differs from pinned 0000000000000000000000000000000000000000",
+  "seconds": 0
+ },
+ {
+  "id": "R2",
+  "mutation": "certificate bytes altered (comment appended)",
+  "command": "python3 scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI001a.TI02.zero_weight_masking: certificate SHA-256 differs from pin",
+  "seconds": 0
+ },
+ {
+  "id": "R3",
+  "mutation": "unregistered certificate present",
+  "command": "python3 scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL certificate files differ from registry: extra={'rlt/certificates/extra.rlt'} missing=set()",
+  "seconds": 0
+ },
+ {
+  "id": "R4",
+  "mutation": "Lean mirror swapped to a different formula (TI-09 → TI-02 mirror)",
+  "command": "python3 scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI001a.TI09.centroid_not_peak: RLT goal and Lean mirror differ structurally",
+  "seconds": 0
+ },
+ {
+  "id": "R5",
+  "mutation": "checker missing (no RLT checkout argument)",
+  "command": "python3 scripts/check_rlt_certs.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL usage: check_rlt_certs.py RLT_CHECKOUT (the checker is required)",
+  "seconds": 0
+ },
+ {
+  "id": "S1",
+  "mutation": "registered original tracked under an innocuous name",
+  "command": "python3 scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL tracked file notes.bin has the digest of registered original ssrn-6636339.pdf",
+  "seconds": 0
+ },
+ {
+  "id": "S2",
+  "mutation": "upper-case PDF force-added",
+  "command": "python3 scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL tracked PDF Copy.PDF (redistribution permission not established)",
+  "seconds": 0
+ },
+ {
+  "id": "S3",
+  "mutation": "local original absent under --require-local",
+  "command": "python3 scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL sources/1795609168026.pdf not present locally",
+  "seconds": 0
+ },
+ {
+  "id": "S4",
+  "mutation": "local original altered by one byte",
+  "command": "python3 scripts/check_sources.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL sources/ssrn-6636339.pdf: 193617 bytes, sha256 545c449c2b2a01b42eddef91dbdc9e3f0c027ae75655b3ccc6ed9519323f13d3 (expected 193617, b9f90aab71344fe6f4f5054cfd80d558ab7e0c3df4bf73faf34fd814f27dd609)",
+  "seconds": 0
+ },
+ {
+  "id": "O1",
+  "mutation": "fail-closed guard removed from check.py",
+  "command": "python3 scripts/check_optimized.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL unittest passed under python -O",
+  "seconds": 0
+ },
+ {
+  "id": "G1",
+  "mutation": "register lists a theorem the pins do not attribute to it",
+  "command": "python3 scripts/check_register.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI-06: lean list ['RLT.TI.convex_bound'] != pins citing it []",
+  "seconds": 0
+ },
+ {
+  "id": "G2",
+  "mutation": "register claims physical validation",
+  "command": "python3 scripts/check_register.py",
+  "expected": "fail",
+  "exit": 1,
+  "intended_outcome": true,
+  "evidence": "FAIL TI-01: physical axis passed without an evidence register",
+  "seconds": 0
+ }
+]

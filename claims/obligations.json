@@ -1,128 +1,986 @@
-[
+{
+ "schema": "rlt-ti obligation register v2 (RLT-TI-001b)",
+ "sources": {
+  "A": "Nicolosi, SSRN 6636339 (sources/manifest.json); PDF page = printed page + 1",
+  "N": "Nicolosi, Why True Intelligence, 2026-11-25 (sources/why-true-intelligence.json); PDF page = printed page + 1"
+ },
+ "status_axes": [
+  "source_fidelity",
+  "analytical",
+  "lean",
+  "rlt",
+  "software",
+  "physical"
+ ],
+ "status_values": {
+  "pending": "open",
+  "passed_within_scope": "passed for the stated scope only",
+  "failed": "checked and failed",
+  "unsupported": "outside the tool's formal language",
+  "not_applicable": "axis has no content for this obligation"
+ },
+ "evidence_classes": "Lean pins classify each statement as universal_theorem, algebraic_identity, closed_numeral_fact, counterexample, definedness_hazard, definition or certificate_mirror (claims/approved-statements.json). finite_check marks exact rational checks in check.py, which are finite evidence only. Physical evidence: none registered.",
+ "validated_by": "scripts/check_register.py",
+ "obligations": [
   {
-    "id": "TI-01",
-    "title": "PLV boundedness",
-    "source_section": "6",
-    "finite_check": false,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-01",
+   "title": "PLV boundedness",
+   "origin": "author (A)",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§6, printed p.4",
+     "pdf_page": 5
+    }
+   ],
+   "original_claim": "For pairwise phase-locking values estimated over a window T, 0 ≤ PLV ≤ 1.",
+   "checked_proposition": "Sampled PLV of n > 0 phase differences lies in [0,1]; continuous window PLV ≤ 1 for T > 0; option-valued versions are defined exactly when n > 0, resp. T > 0 and the phasor is interval-integrable.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.plvDisc",
+    "RLT.TI.Audit.plvDisc_bounds",
+    "RLT.TI.Audit.plv_window_le_one",
+    "RLT.TI.Resolution.plv",
+    "RLT.TI.Resolution.plvOpt_bounds"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "locator and wording checked against both PDFs"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "bound proved; phase extraction unformalized"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "plvDisc_bounds, plv_window_le_one, plvOpt_bounds"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "complex numbers and integrals lie outside RLT's ℕ language"
+    },
+    "software": {
+     "value": "pending",
+     "scope": "window outputs in RLT-TI-002c"
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "not established"
+    }
+   },
+   "findings": [
+    "A-04",
+    "A-07"
+   ],
+   "open": "Phase extraction (Hilbert transform, nonzero amplitude) and estimator bias for short windows.",
+   "next_milestone": "RLT-TI-002c"
   },
   {
-    "id": "TI-02",
-    "title": "Convex aggregation",
-    "source_section": "6",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-02",
+   "title": "Convex aggregation",
+   "origin": "author (A); S(t) left undefined in N",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§6, printed p.4",
+     "pdf_page": 5
+    },
+    {
+     "source": "N",
+     "locator": "printed p.3",
+     "pdf_page": 4
+    }
+   ],
+   "original_claim": "S(t) = w_HM PLV_HM + w_HE PLV_HE + w_ME PLV_ME with weights summing to 1 and 0 ≤ S ≤ 1.",
+   "checked_proposition": "With nonnegative weights summing to 1 and pair values in [0,1], S ∈ [0,1]; signed weights violate the bound; a zero weight hides an unlocked pair; strictly positive weights make S = 1 equivalent to every pair being 1.",
+   "added_premises": [
+    "weights nonnegative (source states only the sum)",
+    "pair values in [0,1] (TI-01)"
+   ],
+   "lean": [
+    "RLT.TI.Audit.full_sync_of_pos_weights",
+    "RLT.TI.Audit.zero_weight_masks",
+    "RLT.TI.Resolution.cert_TI02_nat",
+    "RLT.TI.Resolution.cert_TI02_real",
+    "RLT.TI.convex_bound",
+    "RLT.TI.signed_weight_counterexample"
+   ],
+   "rlt": [
+    "TI001a.TI02.zero_weight_masking"
+   ],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "April formula registered as one candidate; November leaves S(t) undefined"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "bound and counterexamples"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "convex_bound, full_sync_of_pos_weights, counterexamples"
+    },
+    "rlt": {
+     "value": "passed_within_scope",
+     "scope": "closed instance TI001a.TI02.zero_weight_masking"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": "S(t) undefined in N; no implementation until defined"
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "not established"
+    }
+   },
+   "findings": [
+    "A-05"
+   ],
+   "open": "Choice of S(t) and weights; per-pair reporting.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-03",
-    "title": "Synchronization versus reciprocal coupling",
-    "source_section": "3,6",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-03",
+   "title": "Synchronization versus reciprocal coupling",
+   "origin": "author (A); N calls the relationships conceptual",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§3, printed pp.2–3",
+     "pdf_page": 3
+    },
+    {
+     "source": "A",
+     "locator": "§6, printed p.4",
+     "pdf_page": 5
+    },
+    {
+     "source": "N",
+     "locator": "printed p.1",
+     "pdf_page": 2
+    }
+   ],
+   "original_claim": "Human, Machine and Environment form a reciprocally coupled dynamical triad; synchronization is measured as its observable.",
+   "checked_proposition": "Two uncoupled oscillators with equal rate have sampled PLV exactly 1: synchronization does not establish coupling.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.uncoupled_full_lock",
+    "RLT.TI.constant_phase_difference"
+   ],
+   "rlt": [],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "November statement 'not a demonstrated coupling model' recorded"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "counterexample"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "uncoupled_full_lock (constant_phase_difference superseded)"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": "analysis property"
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "coupling must be tested experimentally"
+    }
+   },
+   "findings": [
+    "A-09"
+   ],
+   "open": "Causal or reciprocal coupling requires intervention designs.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-04",
-    "title": "Threshold margin",
-    "source_section": "8",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-04",
+   "title": "Threshold margin",
+   "origin": "author (A, N)",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§8, printed p.5",
+     "pdf_page": 6
+    },
+    {
+     "source": "N",
+     "locator": "printed p.3",
+     "pdf_page": 4
+    }
+   ],
+   "original_claim": "M_s(t) = S(t) − S_crit; its sign is read as stability.",
+   "checked_proposition": "0 < S − S_crit iff S_crit < S; the margin is positive for every admissible S when S_crit < 0.",
+   "added_premises": [
+    "S_crit in (0,1] for the margin to be informative"
+   ],
+   "lean": [
+    "RLT.TI.Audit.margin_vacuous_below_range",
+    "RLT.TI.margin_positive"
+   ],
+   "rlt": [],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "both versions"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "algebra"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "margin_positive, margin_vacuous_below_range"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "real subtraction and order outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "S_crit must be preregistered (N p.3)"
+    }
+   },
+   "findings": [
+    "A-11"
+   ],
+   "open": "S_crit selection and preregistration.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-05",
-    "title": "Viability correspondence",
-    "source_section": "8",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-05",
+   "title": "Viability correspondence",
+   "origin": "author (A); N: meaning validated per task",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§8, printed p.5",
+     "pdf_page": 6
+    },
+    {
+     "source": "N",
+     "locator": "printed p.3",
+     "pdf_page": 4
+    }
+   ],
+   "original_claim": "M_s > 0 means the system is stable and within its viability region.",
+   "checked_proposition": "Model counterexample: S = 1, M_s = 1/2, while a separately specified state lies outside its safe set. Baseline statement margin_not_viability is vacuous (equivalent to True) and retained as record.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.margin_not_viability_is_trivial",
+    "RLT.TI.Audit.sync_margin_positive_outside_safe_set",
+    "RLT.TI.margin_not_viability"
+   ],
+   "rlt": [],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "November refinement supports the finding"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "counterexample"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "sync_margin_positive_outside_safe_set; baseline vacuous"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "viability must be defined independently"
+    }
+   },
+   "findings": [
+    "A-06"
+   ],
+   "open": "Independent viability definition per task.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-06",
-    "title": "Corrective-energy scaling",
-    "source_section": "9",
-    "finite_check": false,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-06",
+   "title": "Corrective-energy scaling",
+   "origin": "author (A), stated as hypothesis",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§9, printed pp.5–6",
+     "pdf_page": 6
+    }
+   ],
+   "original_claim": "Near the viability boundary, E_corr ∝ 1/M_s (scaling hypothesis, not a theorem).",
+   "checked_proposition": "Nothing proved. Registered domain: M_s > 0; units, constant and burden measure to be fixed before testing.",
+   "added_premises": [
+    "M_s > 0"
+   ],
+   "lean": [],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "registered as hypothesis"
+    },
+    "analytical": {
+     "value": "not_applicable",
+     "scope": "hypothesis"
+    },
+    "lean": {
+     "value": "not_applicable",
+     "scope": "nothing to prove until specified"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "untested"
+    }
+   },
+   "findings": [
+    "A-19"
+   ],
+   "open": "Operational burden measure, units and proportionality constant.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-07",
-    "title": "Twin divergence",
-    "source_section": "10",
-    "finite_check": false,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-07",
+   "title": "Twin divergence",
+   "origin": "author (A)",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§10, printed p.6",
+     "pdf_page": 7
+    }
+   ],
+   "original_claim": "Digital-twin divergence Δ(t) = ‖X_p − X_d‖ grows monotonically in practice.",
+   "checked_proposition": "Counterexample: X_p = 0, X_d = e^{−t} gives Δ(1) < Δ(0); monotonicity is an empirical claim.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.divergence_decreases"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": ""
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "counterexample"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "divergence_decreases"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "empirical tendency untested"
+    }
+   },
+   "findings": [
+    "A-12",
+    "A-27"
+   ],
+   "open": "Empirical claim; AI-comparison claim outside formalization.",
+   "next_milestone": "author review"
   },
   {
-    "id": "TI-08",
-    "title": "Clock precision",
-    "source_section": "14",
-    "finite_check": false,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-08",
+   "title": "Clock precision",
+   "origin": "author (A); N: per-sensor delay and drift",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§14, printed p.7",
+     "pdf_page": 8
+    },
+    {
+     "source": "N",
+     "locator": "printed pp.2–3",
+     "pdf_page": 3
+    }
+   ],
+   "original_claim": "Sub-millisecond timestamps preserve phase integrity; each sensor's delay must be known.",
+   "checked_proposition": "Timing offsets shift relative phase by w(d₁ − d₂); a common constant offset leaves PLV unchanged, so S cannot reveal clock misalignment.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.plvDisc_offset_invariant",
+    "RLT.TI.relative_phase_error"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "both versions"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "identity and invariance; jitter, drift and aliasing bounds open"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "relative_phase_error, plvDisc_offset_invariant"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "pending",
+     "scope": "clock correction in RLT-TI-002b"
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "delay and drift calibration"
+    }
+   },
+   "findings": [
+    "A-10"
+   ],
+   "open": "Jitter and drift error bounds; independent timing reference.",
+   "next_milestone": "RLT-TI-002b"
   },
   {
-    "id": "TI-09",
-    "title": "Spectral centroid",
-    "source_section": "15",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-09",
+   "title": "Spectral centroid",
+   "origin": "author (A)",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§15, printed p.8",
+     "pdf_page": 9
+    }
+   ],
+   "original_claim": "f_c = ∫ f P_coh / ∫ P_coh is the frequency at which cross-domain phase relationships are maximally stable.",
+   "checked_proposition": "f_c is a centroid: equal masses at 10 and 30 give f_c = 20, where mass is zero.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Resolution.cert_TI09_nat",
+    "RLT.TI.Resolution.cert_TI09_real",
+    "RLT.TI.centroid_not_peak"
+   ],
+   "rlt": [
+    "TI001a.TI09.centroid_not_peak"
+   ],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": ""
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "discrete counterexample; continuous version analytic only"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "centroid_not_peak, cert_TI09_*"
+    },
+    "rlt": {
+     "value": "passed_within_scope",
+     "scope": "closed instance TI001a.TI09.centroid_not_peak"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "not established"
+    }
+   },
+   "findings": [
+    "A-18"
+   ],
+   "open": "Unit normalization of the mean PSD; peak versus centroid estimator choice.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-10",
-    "title": "Definedness",
-    "source_section": "6,15",
-    "finite_check": false,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-10",
+   "title": "Definedness",
+   "origin": "independent formalization of A requirements",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§6, printed p.4",
+     "pdf_page": 5
+    },
+    {
+     "source": "A",
+     "locator": "§15, printed pp.8–9",
+     "pdf_page": 9
+    }
+   ],
+   "original_claim": "Quantities require T > 0, nonzero amplitudes, positive spectral denominators and nonzero phase delay.",
+   "checked_proposition": "Option-valued PLV, window PLV, S_net and lead time are none exactly when undefined; Lean total-function junk values (0) are exhibited as hazards.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.plv_junk_zero",
+    "RLT.TI.Audit.plv_window_le_one",
+    "RLT.TI.Audit.snet_single_system_is_zero",
+    "RLT.TI.Resolution.plvOpt",
+    "RLT.TI.Resolution.plvOpt_bounds",
+    "RLT.TI.Resolution.plvOpt_none_iff",
+    "RLT.TI.Resolution.plvWindowOpt",
+    "RLT.TI.Resolution.plvWindowOpt_isSome_of_continuous",
+    "RLT.TI.Resolution.plvWindowOpt_none_iff",
+    "RLT.TI.Resolution.snetOpt",
+    "RLT.TI.Resolution.snetOpt_none_iff"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": ""
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "for PLV, window PLV, S_net, lead time"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "plvOpt, plvWindowOpt, snetOpt, leadTimeOpt and characterizations"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "pending",
+     "scope": "'undefined' state required in RLT-TI-002c outputs"
+    },
+    "physical": {
+     "value": "not_applicable",
+     "scope": ""
+    }
+   },
+   "findings": [
+    "A-07"
+   ],
+   "open": "Definedness of f_c, λ_u, coherence and Hilbert phase remains open.",
+   "next_milestone": "RLT-TI-002c"
   },
   {
-    "id": "TI-11",
-    "title": "Network synchronization",
-    "source_section": "15",
-    "finite_check": false,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-11",
+   "title": "Network synchronization",
+   "origin": "author (A); N: comparison across consenting wearers",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§15, printed p.9",
+     "pdf_page": 10
+    },
+    {
+     "source": "N",
+     "locator": "printed p.2",
+     "pdf_page": 3
+    }
+   ],
+   "original_claim": "S_net = 2/(N(N−1)) Σ_{a<b} C_ab averages pairwise coupling across N systems.",
+   "checked_proposition": "An average of values in [0,1] lies in [0,1]; S_net is undefined (none) for N < 2.",
+   "added_premises": [
+    "N ≥ 2"
+   ],
+   "lean": [
+    "RLT.TI.Audit.average_bounds",
+    "RLT.TI.Audit.snet_single_system_is_zero",
+    "RLT.TI.Resolution.snetOpt",
+    "RLT.TI.Resolution.snetOpt_none_iff"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "November content unspecified"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "average bound; normalizer = 1/#pairs stated, unproved"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "average_bounds, snetOpt_none_iff"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "not established"
+    }
+   },
+   "findings": [
+    "A-13"
+   ],
+   "open": "System phase 'from the dominant coherent mode' undefined; communication latency.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-12",
-    "title": "Lead time",
-    "source_section": "16\u201317",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-12",
+   "title": "Lead time",
+   "origin": "author (A, N) — two definitions",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§16, printed p.10",
+     "pdf_page": 11
+    },
+    {
+     "source": "N",
+     "locator": "printed pp.3–4",
+     "pdf_page": 4
+    }
+   ],
+   "original_claim": "A: L = min(t_fail, t_base) − t_S, L > 0 supports. N: L = t_event − t_alert with S_crit fixed in advance, independent outcome, reproducible warning, acceptable false alarms.",
+   "checked_proposition": "A: for finite real times, L > 0 iff t_S precedes both. N: option-valued L is none when either time is absent; L > 0 iff alert precedes event.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Resolution.cert_TI12_nat",
+    "RLT.TI.Resolution.cert_TI12_real",
+    "RLT.TI.Resolution.leadTimeOpt",
+    "RLT.TI.Resolution.leadTimeOpt_none_iff",
+    "RLT.TI.Resolution.leadTimeOpt_pos_iff",
+    "RLT.TI.lead_time_positive"
+   ],
+   "rlt": [
+    "TI001a.TI12.ordering_instance"
+   ],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "both definitions registered separately"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "finite-time and censoring cases"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "lead_time_positive, leadTimeOpt_*"
+    },
+    "rlt": {
+     "value": "passed_within_scope",
+     "scope": "closed instance TI001a.TI12.ordering_instance"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "repeated trials, false-alarm rates"
+    }
+   },
+   "findings": [
+    "A-20"
+   ],
+   "open": "Post-hoc threshold selection; false alarms; trial statistics.",
+   "next_milestone": "RLT-TI-006"
   },
   {
-    "id": "TI-13",
-    "title": "Controlled interference",
-    "source_section": "Independent extension",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-13",
+   "title": "Controlled interference",
+   "origin": "independent extension; N attribution gate",
+   "source_locators": [
+    {
+     "source": "N",
+     "locator": "printed p.4",
+     "pdf_page": 5
+    }
+   ],
+   "original_claim": "Magnetic source attribution is the first gate (N); our extension: known device-current changes identify the device coupling.",
+   "checked_proposition": "Two known distinct inputs with invariant intercept identify the coupling; linear attribution is identifiable iff the observation model has trivial kernel; heart-locked current and passive sums are non-identifiable; designed samples identify (β, k, b).",
+   "added_premises": [
+    "invariant heart and ambient contributions across conditions",
+    "linear observation model",
+    "exact known inputs"
+   ],
+   "lean": [
+    "RLT.TI.Audit.heart_locked_current_nonidentifiable",
+    "RLT.TI.Audit.passive_nonidentifiable",
+    "RLT.TI.Resolution.attribution_identifiable_iff",
+    "RLT.TI.Resolution.cert_TI13_nat",
+    "RLT.TI.Resolution.cert_TI13_real",
+    "RLT.TI.Resolution.excitation_design_identifies",
+    "RLT.TI.Resolution.excitation_two_currents_identify_k",
+    "RLT.TI.Resolution.rank_deficient_nonidentifiable",
+    "RLT.TI.Resolution.reference_resolves_iff",
+    "RLT.TI.Resolution.reference_separates",
+    "RLT.TI.interference_unique"
+   ],
+   "rlt": [
+    "TI001a.TI13.intercept_cancels"
+   ],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "extension labelled; N gate cited"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "identifiability conditions"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "interference_unique, attribution_identifiable_iff, excitation_*"
+    },
+    "rlt": {
+     "value": "passed_within_scope",
+     "scope": "TI001a.TI13.intercept_cancels (universal in h, specific b,u,v)"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "bench test RLT-TI-004"
+    }
+   },
+   "findings": [
+    "A-14"
+   ],
+   "open": "Vector coupling, geometry and motion dependence; physical availability of the excitation design.",
+   "next_milestone": "RLT-TI-003/004"
   },
   {
-    "id": "TI-14",
-    "title": "Error sensitivity",
-    "source_section": "Independent extension",
-    "finite_check": true,
-    "lean": "pending",
-    "rlt": "pending",
-    "physical_correspondence": "not established"
+   "id": "TI-14",
+   "title": "Error sensitivity",
+   "origin": "independent extension",
+   "source_locators": [],
+   "original_claim": "Our extension: sensitivity of the two-condition coupling estimate to additive measurement error.",
+   "checked_proposition": "|β̂ − β| ≤ 2ε/|v − u| for |e₁|, |e₂| ≤ ε, exact inputs and invariant intercept.",
+   "added_premises": [
+    "exact inputs",
+    "invariant intercept and coupling"
+   ],
+   "lean": [
+    "RLT.TI.Audit.interference_error_bound",
+    "RLT.TI.interference_error_scaled"
+   ],
+   "rlt": [],
+   "finite_check": true,
+   "status": {
+    "source_fidelity": {
+     "value": "not_applicable",
+     "scope": "independent extension"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "bound"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "interference_error_bound (interference_error_scaled superseded)"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "not_applicable",
+     "scope": ""
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "not established"
+    }
+   },
+   "findings": [
+    "A-08"
+   ],
+   "open": "Input-current uncertainty; drift between conditions.",
+   "next_milestone": "RLT-TI-003/004"
+  },
+  {
+   "id": "TI-15",
+   "title": "Node assignment and source attribution before pairwise synchronization",
+   "origin": "audit A-16; A and N differ",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§12, printed p.7",
+     "pdf_page": 8
+    },
+    {
+     "source": "N",
+     "locator": "printed p.1",
+     "pdf_page": 2
+    },
+    {
+     "source": "N",
+     "locator": "printed p.4",
+     "pdf_page": 5
+    }
+   ],
+   "original_claim": "A places 'externally measurable biomagnetic fields generated by cardiac activity' in the Environment domain; N assigns the heart's field to the human source, notes one magnetometer records heart + device + ambient, and makes attribution the gate.",
+   "checked_proposition": "Sensor identity (node role) does not fix source identity: an environment-registered channel carrying the cardiac source has PLV 1 against the cardiac channel for every ambient sequence. Source contributions are identifiable iff the observation model has trivial kernel; added reference measurements resolve exactly the directions invisible to both.",
+   "added_premises": [
+    "linear superposition (N p.1)",
+    "channel-to-source mixing model specified per sensor"
+   ],
+   "lean": [
+    "RLT.TI.Audit.heart_locked_current_nonidentifiable",
+    "RLT.TI.Audit.passive_nonidentifiable",
+    "RLT.TI.Resolution.attribution_identifiable_iff",
+    "RLT.TI.Resolution.mixed_channel_self_lock",
+    "RLT.TI.Resolution.rank_deficient_nonidentifiable",
+    "RLT.TI.Resolution.reference_resolves_iff",
+    "RLT.TI.Resolution.reference_separates"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "both source versions preserved without reconciliation"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "mixed-source and identifiability statements"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "mixed_channel_self_lock, attribution_identifiable_iff, reference_resolves_iff, reference_separates"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "pending",
+     "scope": "source labels and 'unresolved' outcome in RLT-TI-002c"
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "attribution bench gate RLT-TI-004"
+    }
+   },
+   "findings": [
+    "A-16",
+    "A-14"
+   ],
+   "open": "Mixing coefficients, geometry and motion; confidence semantics for attribution labels.",
+   "next_milestone": "RLT-TI-004"
+  },
+  {
+   "id": "TI-16",
+   "title": "Pair-specific rhythm comparison",
+   "origin": "audit A-17, A-15",
+   "source_locators": [
+    {
+     "source": "A",
+     "locator": "§6, printed p.4",
+     "pdf_page": 5
+    },
+    {
+     "source": "A",
+     "locator": "§15, printed p.8",
+     "pdf_page": 9
+    },
+    {
+     "source": "N",
+     "locator": "printed pp.1–3",
+     "pdf_page": 2
+    }
+   ],
+   "original_claim": "A defines pairwise 1:1 PLV and states PLV and coherence are complementary estimators of the same structure; N lists lag, relative phase, phase and frequency locking, drift, coherence and recovery as candidate relationships.",
+   "checked_proposition": "Under a constant mismatch δ per sample, sampled 1:1 PLV = |e^{inδ} − 1| / (n |e^{iδ} − 1|) ≤ 2/(n |e^{iδ} − 1|), and equals 0 over whole mismatch cycles; rhythms with p ω₁ = q ω₂ have p:q PLV exactly 1; single-segment coherence equals 1 identically. No universal measure is selected.",
+   "added_premises": [],
+   "lean": [
+    "RLT.TI.Audit.msc_single_segment_is_one",
+    "RLT.TI.Resolution.harmonic_lock",
+    "RLT.TI.Resolution.plv",
+    "RLT.TI.Resolution.plv_linear_mismatch",
+    "RLT.TI.Resolution.plv_linear_mismatch_le",
+    "RLT.TI.Resolution.plv_linear_mismatch_whole_cycles"
+   ],
+   "rlt": [],
+   "finite_check": false,
+   "status": {
+    "source_fidelity": {
+     "value": "passed_within_scope",
+     "scope": "candidate observables kept distinct"
+    },
+    "analytical": {
+     "value": "passed_within_scope",
+     "scope": "window-length dependence, harmonic locking, MSC degeneracy"
+    },
+    "lean": {
+     "value": "passed_within_scope",
+     "scope": "plv_linear_mismatch*, harmonic_lock, msc_single_segment_is_one"
+    },
+    "rlt": {
+     "value": "unsupported",
+     "scope": "outside ℕ language"
+    },
+    "software": {
+     "value": "pending",
+     "scope": "per-pair measure specification before RLT-TI-002c"
+    },
+    "physical": {
+     "value": "pending",
+     "scope": "not established"
+    }
+   },
+   "findings": [
+    "A-17",
+    "A-15"
+   ],
+   "open": "Per-pair band, ratio or event-timing measure; amplitude-weighted versus phase-only estimators.",
+   "next_milestone": "RLT-TI-006 (decision D-15)"
   }
-]
+ ]
+}
